@@ -1,0 +1,38 @@
+services:
+  api:
+    build: .
+    ports:
+      - "127.0.0.1:8000:8000"
+    environment:
+      EA_DATA_DIR: /app/runtime
+      EA_MODEL_CACHE_DIR: /app/model-cache
+      EA_LLM_ENABLED: ${EA_LLM_ENABLED:-false}
+      EA_LLM_BASE_URL: ${EA_DOCKER_LLM_BASE_URL:-http://host.docker.internal:11434/v1}
+      EA_LLM_MODEL: ${EA_LLM_MODEL:-qwen2.5:3b}
+      EA_LLM_API_KEY: ${EA_LLM_API_KEY:-}
+      EA_LLM_JSON_SCHEMA: ${EA_LLM_JSON_SCHEMA:-false}
+      EA_LLM_TIMEOUT_SECONDS: ${EA_LLM_TIMEOUT_SECONDS:-120}
+    volumes:
+      - knowledge-data:/app/runtime
+      - model-cache:/app/model-cache
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    restart: unless-stopped
+  frontend:
+    build: .
+    command: ["streamlit", "run", "frontend/app.py", "--server.address=0.0.0.0", "--server.port=8501"]
+    ports:
+      - "127.0.0.1:8501:8501"
+    environment:
+      EA_API_URL: http://api:8000
+    depends_on:
+      api:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8501/_stcore/health', timeout=3)"]
+      interval: 30s
+      timeout: 5s
+    restart: unless-stopped
+volumes:
+  knowledge-data:
+  model-cache:

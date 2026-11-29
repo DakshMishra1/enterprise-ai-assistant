@@ -1,0 +1,1353 @@
+{
+  "created_at": "2026-11-27T20:11:43.762744+00:00",
+  "split": "dev",
+  "dataset_sha256": "8e9bb7124771edbc310acacecc5825243f8439c82d5e43504daebfa0b673f36c",
+  "corpus_sha256": "e498013c9bf74234409515617b2a8fd1507d7f45bf422dba87e26dee8b277e41",
+  "configuration": {
+    "model": "sentence-transformers/all-MiniLM-L6-v2",
+    "revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+    "device": "cpu",
+    "chunk_words": 150,
+    "chunk_overlap": 25,
+    "top_k": 5,
+    "context_budget": 3000,
+    "generation": false,
+    "llm_model": null,
+    "python": "3.12.12",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "machine": "AMD64",
+    "logical_cpus": 24,
+    "packages": {
+      "sentence-transformers": "5.7.0",
+      "chromadb": "1.5.9",
+      "torch": "2.15.0+cpu",
+      "rank-bm25": "0.2.2"
+    }
+  },
+  "methodology": {
+    "recall": "Fraction of expected source/section/verbatim evidence retrieved; answerable only.",
+    "mrr": "Reciprocal rank of first supporting passage; answerable only.",
+    "latency": "Warm single-query wall clock; excludes indexing and model loading. Nearest-rank p95.",
+    "generation": "Real configured provider only; no test doubles in benchmark.",
+    "correctness": "Automated reference substring proxy; failed generation attempts count as wrong. No human correctness review performed.",
+    "citation_support": "Exact source quote plus gold evidence location and reference answer substring. Proxy, not semantic entailment or human review.",
+    "heldout": "Frozen questions; no tuning on held-out results. No hybrid implemented.",
+    "generation_denominators": "Correctness and generation latency include all generation attempts; abstention rates use successful responses only. Citation metrics use emitted citations after backend validation. See failure and success counts alongside rates."
+  },
+  "summary": {
+    "bm25": {
+      "recall@1": 1.0,
+      "recall@3": 1.0,
+      "recall@5": 1.0,
+      "mrr": 1.0,
+      "questions": 8,
+      "answerable": 6,
+      "retrieval_failures": 0,
+      "retrieval_median_ms": 3.844750001007924,
+      "retrieval_p95_ms": 4.582800000207499,
+      "generation_attempted": 0,
+      "generation_failures": 0,
+      "generation_successes": 0,
+      "answer_correctness_reference_proxy": null,
+      "answer_correctness_human_reviewed": null,
+      "citation_validity": null,
+      "citation_support_reference_proxy": null,
+      "citation_quotation_fidelity": null,
+      "abstention_rate": null,
+      "unanswerable_abstention_rate": null,
+      "over_abstention_rate": null,
+      "generation_median_ms": null,
+      "generation_p95_ms": null
+    },
+    "dense": {
+      "recall@1": 0.8333333333333334,
+      "recall@3": 1.0,
+      "recall@5": 1.0,
+      "mrr": 0.9166666666666666,
+      "questions": 8,
+      "answerable": 6,
+      "retrieval_failures": 0,
+      "retrieval_median_ms": 17.872299998998642,
+      "retrieval_p95_ms": 22.01309999509249,
+      "generation_attempted": 0,
+      "generation_failures": 0,
+      "generation_successes": 0,
+      "answer_correctness_reference_proxy": null,
+      "answer_correctness_human_reviewed": null,
+      "citation_validity": null,
+      "citation_support_reference_proxy": null,
+      "citation_quotation_fidelity": null,
+      "abstention_rate": null,
+      "unanswerable_abstention_rate": null,
+      "over_abstention_rate": null,
+      "generation_median_ms": null,
+      "generation_p95_ms": null
+    }
+  },
+  "per_question": [
+    {
+      "id": "people-01",
+      "question": "How many paid vacation days does a full-time employee receive?",
+      "method": "bm25",
+      "expected_abstain": false,
+      "generation_status": "not_run",
+      "retrieval_ms": 3.5439999992377125,
+      "retrieved": [
+        {
+          "chunk": {
+            "id": "c74d819694f903b042204ee1a0290253498fea8337e78bb8f07a1c3e74d6ac68",
+            "document_id": "af5b7c8814cf32893266219207ff4933a43976163bf51bc569f5f63471cce907",
+            "ordinal": 1,
+            "text": "## Annual leave Full-time employees receive 24 days of paid annual leave per calendar year. Leave requests must be submitted in PeopleHub at least five working days before the first day of leave. Managers approve requests within two working days.",
+            "source": "people_policy.md",
+            "page": null,
+            "section": "Annual leave"
+          },
+          "score": 11.824888643416815,
+          "method": "bm25"
+        },
+        {
+          "chunk": {
+            "id": "39235f157808ddcf89e92803fee21c7dbf46ad80ad2b8630e42a9d1ce400aa71",
+            "document_id": "00cd2d26077f8a001dd5e6100254d448f95547786e5c686699585b46ae6c904b",
+            "ordinal": 2,
+            "text": "## Supplier payment Approved supplier invoices are paid within 30 calendar days of receipt of a valid invoice. The invoice must include a purchase order number. Finance resolves invoice discrepancies with Procurement.",
+            "source": "procurement_policy.md",
+            "page": null,
+            "section": "Supplier payment"
+          },
+          "score": 5.010310923116634,
+          "method": "bm25"
+        },
+        {
+          "chunk": {
+            "id": "94f2b8728a7d08ca611c817a077b38850e2ce0f4d0b5872168b8b065c0bcf62f",
+            "document_id": "9d94f19a3bbbe943b5c566ee710f68b7e4761eb239195d6108afc93bf82697c4",
+            "ordinal": 6,
+            "text": "## Offboarding IT disables departing employee accounts within four hours of the recorded departure time. The manager confirms ownership transfer for shared assets. Device return is tracked by People Operations.",
+            "source": "security_standard.md",
+            "page": null,
+            "section": "Offboarding"
+          },
+          "score": 4.050240844699503,
+          "method": "bm25"
+        },
+        {
+          "chunk": {
+            "id": "1910d6176633de8bc19d5461f0e08d199b167aa3569486e6f85c50a098442ce8",
+            "document_id": "00cd2d26077f8a001dd5e6100254d448f95547786e5c686699585b46ae6c904b",
+            "ordinal": 4,
+            "text": "## Asset audits IT performs a physical asset audit every six months. Asset records include serial number, assigned employee, location, and lifecycle status. Discrepancies are investigated within ten working days.",
+            "source": "procurement_policy.md",
+            "page": null,
+            "section": "Asset audits"
+          },
+          "score": 3.9133124033116977,
+          "method": "bm25"
+        },
+        {
+          "chunk": {
+            "id": "bd23f3ad15b22ba366a46023ae03405a914f8473f08b82f8b8f51eb249972ea6",
+            "document_id": "9d94f19a3bbbe943b5c566ee710f68b7e4761eb239195d6108afc93bf82697c4",
+            "ordinal": 1,
+            "text": "## Access review Department managers review employee access every 90 days. Unnecessary access is removed within two working days of the review. The Security team records review completion in the access register.",
+            "source": "security_standard.md",
+            "page": null,
+            "section": "Access review"
+          },
+          "score": 3.7622402465881364,
+          "method": "bm25"
+        }
+      ],
+      "recall@1": 1.0,
+      "recall@3": 1.0,
+      "recall@5": 1.0,
+      "reciprocal_rank": 1.0
+    },
+    {
+      "id": "incident-01",
+      "question": "How quickly must an on-call engineer acknowledge a severity-one outage?",
+      "method": "bm25",
+      "expected_abstain": false,
+      "generation_status": "not_run",
+      "retrieval_ms": 3.84959999792045,
+      "retrieved": [
+        {
+          "chunk": {
+            "id": "d8d1ec8937b043e7ab63adf7493a7a74c191a4a7fc525b8b3a3bf1e3ff428080",
+            "document_id": "b8dbe67b1dc111e48e24a52a94893e68e7fb29d2abf1b11078b5fccd71c52823",
+            "ordinal": 1,
+            "text": "## Severity one acknowledgement A severity-one incident means a customer-facing service is completely unavailable. The on-call engineer must acknowledge severity-one incidents within 15 minutes. The incident commander opens a bridge and assigns a communications lead.",
+            "source": "incident_runbook.md",
+            "page": null,
+            "section": "Severity one acknowledgement"
+          },
+          "score": 17.491473330129104,
+          "method": "bm25"
+        },
+        {
+          "chunk": {
+            "id": "a69653c84f687ecb5f0283a866292582843de7c7e43420b30c7ea07ad0936b9e",
+            "document_id": "b8dbe67b1dc111e48e24a52a94893e68e7fb29d2abf1b11078b5fccd71c52823",
+            "ordinal": 2,
+            "text": "## Severity two acknowledgement A severity-two incident means a service is degraded but a workaround exists. The on-call engineer must acknowledge severity-two incidents within 60 minutes. The service owner coordinates recovery during business hours.",
+            "source": "incident_runbook.md",
+            "page": null,
+            "section": "Severity two acknowledgement"
+          },
+          "score": 14.489966827250171,
+          "method": "bm25"
+        },
+        {
+          "chunk": {
+            "id": "e9af419cd4e178dfa409492c7d3040955df802a52d0040c907bea76129204405",
+            "document_id": "98006632c3d68b5e981a282b83c2164c4291bbf5fefc7dba03794c964c61cf3e",
+            "ordinal": 6,
+            "text": "## Capacity alerts The platform alerts when CPU utilization stays above 80 percent for ten minutes. The on-call engineer checks request volume, resource saturation, and recent deployments before changing capacity. Autoscaling changes require a recorded change request.",
+            "source": "platform_guide.md",
+            "page": null,
+            "section": "Capacity alerts"
+          },
+          "score": 6.5209909917773015,
+          "method": "bm25"
+        },
+        {
+          "chunk": {
+            "id": "7f17c0450605d806dc53dbcb98e28be2b121ce762db2c9d6b7430f7bab7051ba",
+            "document_id": "b8dbe67b1dc111e48e24a52a94893e68e7fb29d2abf1b11078b5fccd71c52823",
+            "ordinal": 3,
+            "text": "## Customer updates During a severity-one incident, the communications lead posts a customer status update every 30 minutes. Each update includes the impact, current mitigation, and time of the next update. Updates are published on the status page.",
+            "source": "incident_runbook.md",
+            "page": null,
+            "section": "Customer updates"
+          },
+          "score": 6.282124061757184,
+          "method": "bm25"
+        },
+        {
+          "chunk": {
+            "id": "560a18e3dd55a28f149392673e46cadb999bf4b73704b55003bcadc4f922689f",
+            "document_id": "00cd2d26077f8a001dd5e6100254d448f95547786e5c686699585b46ae6c904b",
+            "ordinal": 6,
+            "text": "## Emergency purchasing Emergency purchases needed to restore a critical service may be approved by the incident commander up to USD 2000. Procurement reviews emergency purchases on the next working day. An incident identifier must be attached to each purchase.",
+            "source": "procurement_policy.md",
+            "page": null,
+            "section": "Emergency purchasing"
+          },
+          "score": 4.833194639082793,
+          "method": "bm25"
+        }
+      ],
+      "recall@1": 1.0,
+      "recall@3": 1.0,
+      "recall@5": 1.0,
+      "reciprocal_rank": 1.0
+    },
+    {
+      "id": "platform-01",
+      "question": "How long are production database snapshots kept?",
+      "method": "bm25",
+      "expected_abstain": false,
+      "generation_status": "not_run",
+      "retrieval_ms": 3.904100005456712,
+      "retrieved": [
+        {
+          "chunk": {
+            "id": "b0b4b279b5d62d33433b5ccbe2f8e384b5d75cc379e512043cabaacdcccf7595",
+            "document_id": "98006632c3d68b5e981a282b83c2164c4291bbf5fefc7dba03794c964c61cf3e",
+            "ordinal": 1,
+            "text": "## Backup retention Production database snapshots are taken every six hours and retained for 35 days. Backups are encrypted at rest and stored in a separate failure domain. Platform Engineering owns backup monitoring.",
+            "source": "platform_guide.md",
+            "page": null,
+            "section": "Backup retention"
+          },
+          "score": 10.654260767079341,
+          "method": "bm25"
+        },
+        {
+          "chunk": {
+            "id": "3e094c31c6cae53a3aec8811030be2ceaa0cc04eee6648fcbb05baaf12778d82",
+            "document_id": "98006632c3d68b5e981a282b83c2164c4291bbf5fefc7dba03794c964c61cf3e",
+            "ordinal": 3,
+            "text": "## Deployment approvals Production deployments require one reviewer from the owning service team and a passing automated test suite. Deployments run through the release pipeline. Direct production changes require an incident reference.",
+            "source": "platform_guide.md",
+            "page": null,
+            "section": "Deployment approvals"
+          },
+          "score": 4.05407039529551,
+          "method": "bm25"
+        },
+        {
+          "chunk": {
+            "id": "6fd5f994d46d44e2e9c0d0ade8471e9f1622d511ffa8d80c9498559a3e69b971",
+            "document_id": "98006632c3d68b5e981a282b83c2164c4291bbf5fefc7dba03794c964c61cf3e",
+            "ordinal": 5,
+            "text": "## Log retention Application logs are retained for 14 days in searchable storage. Audit logs are retained for 365 days. Logs must not contain customer payment details, authentication credentials, or personal access tokens.",
+            "source": "platform_guide.md",
+            "page": null,
+            "section": "Log retention"
+          },
+          "score": 1.2678823396083503,
+          "method": "bm25"
+        },
+        {
+          "chunk": {
+            "id": "ecbab9b7005eb466b4ad0ed22765dc59658e9f554ab5133ea60ea10a7d465e43",
+            "document_id": "af5b7c8814cf32893266219207ff4933a43976163bf51bc569f5f63471cce907",
+            "ordinal": 2,
+            "text": "## Remote work Employees may work remotely up to three days per week. The remaining two days are collaboration days at the assigned office. Exceptions require approval from the department director and are recorded in PeopleHub.",
+            "source": "people_policy.md",
+            "page": null,
+            "section": "Remote work"
+          },
+          "score": 1.2298237189001109,
+          "method": "bm25"
+        },
+        {
+          "chunk": {
+            "id": "3cb8af09b8bbf5738b1bf2b8da264992b53dd975c506325ce63fd2c0126ef14a",
+            "document_id": "392caea753ca45f349e2c13d649d7c1a7e1e926ae3db029b1485c99fe48f7ed2",
+            "ordinal": 0,
+            "text": "# Support handbook Synthetic Northstar Works enterprise fixture, authored for this project. Business metrics are fictional.",
+            "source": "support_handbook.md",
+            "page": null,
+            "section": "Support handbook"
+          },
+          "score": 1.168400574705975,
+          "method": "bm25"
+        }
+      ],
+      "recall@1": 1.0,
+      "recall@3": 1.0,
+      "recall@5": 1.0,
+      "reciprocal_rank": 1.0
+    },
+    {
+      "id": "security-01",
+      "question": "How often do department managers review employee access?",
+      "method": "bm25",
+      "expected_abstain": false,
+      "generation_status": "not_run",
+      "retrieval_ms": 4.582800000207499,
+      "retrieved": [
+        {
+          "chunk": {
+            "id": "bd23f3ad15b22ba366a46023ae03405a914f8473f08b82f8b8f51eb249972ea6",
+            "document_id": "9d94f19a3bbbe943b5c566ee710f68b7e4761eb239195d6108afc93bf82697c4",
+            "ordinal": 1,
+            "text": "## Access review Department managers review employee access every 90 days. Unnecessary access is removed within two working days of the review. The Security team records review completion in the access register.",
+            "source": "security_standard.md",
+            "page": null,
+            "section": "Access review"
+          },
+          "score": 17.29593644235218,
+          "method": "bm25"
+        },
+        {
+          "chunk": {
+            "id": "2b9da2e2c499af256a397b60259ef06bd1debb48e56793c24cddbddb86df3360",
+            "document_id": "b8dbe67b1dc111e48e24a52a94893e68e7fb29d2abf1b11078b5fccd71c52823",
+            "ordinal": 4,
+            "text": "## Post-incident review The incident commander schedules a blameless post-incident review within five working days after resolution. The review records the timeline, contributing factors, and corrective actions. Each corrective action has an owner and due date.",
+            "source": "incident_runbook.md",
+            "page": null,
+            "section": "Post-incident review"
+          },
+          "score": 4.512735327065285,
+          "method": "bm25"
+        },
+        {
+          "chunk": {
+            "id": "1899325b8effa4c0fc32e21dd3a4181195e1c52551eb2c77c7bbc1843e056970",
+            "document_id": "af5b7c8814cf32893266219207ff4933a43976163bf51bc569f5f63471cce907",
+            "ordinal": 6,
+            "text": "## Travel approval Domestic business travel requires approval from the employee's manager. International business travel additionally requires department director approval. Travel bookings must use the approved travel portal.",
+            "source": "people_policy.md",
+            "page": null,
+            "section": "Travel approval"
+          },
+          "score": 4.321103960122892,
+          "method": "bm25"
+        },
+        {
+          "chunk": {
+            "id": "6fd5f994d46d44e2e9c0d0ade8471e9f1622d511ffa8d80c9498559a3e69b971",
+            "document_id": "98006632c3d68b5e981a282b83c2164c4291bbf5fefc7dba03794c964c61cf3e",
+            "ordinal": 5,
+            "text": "## Log retention Application logs are retained for 14 days in searchable storage. Audit logs are retained for 365 days. Logs must not contain customer payment details, authentication credentials, or personal access tokens.",
+            "source": "platform_guide.md",
+            "page": null,
+            "section": "Log retention"
+          },
+          "score": 2.794300535118347,
+          "method": "bm25"
+        },
+        {
+          "chunk": {
+            "id": "c74d819694f903b042204ee1a0290253498fea8337e78bb8f07a1c3e74d6ac68",
+            "document_id": "af5b7c8814cf32893266219207ff4933a43976163bf51bc569f5f63471cce907",
+            "ordinal": 1,
+            "text": "## Annual leave Full-time employees receive 24 days of paid annual leave per calendar year. Leave requests must be submitted in PeopleHub at least five working days before the first day of leave. Managers approve requests within two working days.",
+            "source": "people_policy.md",
+            "page": null,
+            "section": "Annual leave"
+          },
+          "score": 2.5062204581308296,
+          "method": "bm25"
+        }
+      ],
+      "recall@1": 1.0,
+      "recall@3": 1.0,
+      "recall@5": 1.0,
+      "reciprocal_rank": 1.0
+    },
+    {
+      "id": "support-01",
+      "question": "What initial response time is promised for premium support?",
+      "method": "bm25",
+      "expected_abstain": false,
+      "generation_status": "not_run",
+      "retrieval_ms": 3.839900004095398,
+      "retrieved": [
+        {
+          "chunk": {
+            "id": "fd30f9c80e4439e591b2c8998538ac2f0153b2ad2665b9cd534636b6fe1375c7",
+            "document_id": "392caea753ca45f349e2c13d649d7c1a7e1e926ae3db029b1485c99fe48f7ed2",
+            "ordinal": 1,
+            "text": "## Premium response target Premium support tickets have a first-response target of one hour during contracted coverage. The support lead monitors breaches daily. First response means a human acknowledgement with an initial triage note.",
+            "source": "support_handbook.md",
+            "page": null,
+            "section": "Premium response target"
+          },
+          "score": 14.525318579032396,
+          "method": "bm25"
+        },
+        {
+          "chunk": {
+            "id": "bdfc5906a399653d29078bee4e389d181063cf632bc8ab4fc641a219a8f98a6a",
+            "document_id": "392caea753ca45f349e2c13d649d7c1a7e1e926ae3db029b1485c99fe48f7ed2",
+            "ordinal": 2,
+            "text": "## Standard response target Standard support tickets have a first-response target of eight business hours. Standard coverage is Monday through Friday, 09:00 to 17:00 UTC. Public holidays are excluded from the response clock.",
+            "source": "support_handbook.md",
+            "page": null,
+            "section": "Standard response target"
+          },
+          "score": 6.983974182482889,
+          "method": "bm25"
+        },
+        {
+          "chunk": {
+            "id": "93c967837e2b2dc9e67e39d1e8e1d9857227c58214180ea3db0ed5e4d618c3ab",
+            "document_id": "b8dbe67b1dc111e48e24a52a94893e68e7fb29d2abf1b11078b5fccd71c52823",
+            "ordinal": 0,
+            "text": "# Incident response runbook Synthetic Northstar Works enterprise fixture, authored for this project. Not a real incident policy.",
+            "source": "incident_runbook.md",
+            "page": null,
+            "section": "Incident response runbook"
+          },
+          "score": 4.591235846556843,
+          "method": "bm25"
+        },
+        {
+          "chunk": {
+            "id": "94f2b8728a7d08ca611c817a077b38850e2ce0f4d0b5872168b8b065c0bcf62f",
+            "document_id": "9d94f19a3bbbe943b5c566ee710f68b7e4761eb239195d6108afc93bf82697c4",
+            "ordinal": 6,
+            "text": "## Offboarding IT disables departing employee accounts within four hours of the recorded departure time. The manager confirms ownership transfer for shared assets. Device return is tracked by People Operations.",
+            "source": "security_standard.md",
+            "page": null,
+            "section": "Offboarding"
+          },
+          "score": 4.568174013836334,
+          "method": "bm25"
+        },
+        {
+          "chunk": {
+            "id": "3cb8af09b8bbf5738b1bf2b8da264992b53dd975c506325ce63fd2c0126ef14a",
+            "document_id": "392caea753ca45f349e2c13d649d7c1a7e1e926ae3db029b1485c99fe48f7ed2",
+            "ordinal": 0,
+            "text": "# Support handbook Synthetic Northstar Works enterprise fixture, authored for this project. Business metrics are fictional.",
+            "source": "support_handbook.md",
+            "page": null,
+            "section": "Support handbook"
+          },
+          "score": 3.9612691004940808,
+          "method": "bm25"
+        }
+      ],
+      "recall@1": 1.0,
+      "recall@3": 1.0,
+      "recall@5": 1.0,
+      "reciprocal_rank": 1.0
+    },
+    {
+      "id": "procurement-01",
+      "question": "Who approves purchases costing between one thousand and ten thousand dollars?",
+      "method": "bm25",
+      "expected_abstain": false,
+      "generation_status": "not_run",
+      "retrieval_ms": 3.50290000642417,
+      "retrieved": [
+        {
+          "chunk": {
+            "id": "3d786aa9e04204e8b63f030910c3576374a6689c8850bf097c03f3701bb30c54",
+            "document_id": "00cd2d26077f8a001dd5e6100254d448f95547786e5c686699585b46ae6c904b",
+            "ordinal": 1,
+            "text": "## Purchase approvals Purchases below USD 1000 require manager approval. Purchases from USD 1000 through USD 10000 require department director approval. Purchases above USD 10000 additionally require Finance director approval.",
+            "source": "procurement_policy.md",
+            "page": null,
+            "section": "Purchase approvals"
+          },
+          "score": 4.810395136624361,
+          "method": "bm25"
+        },
+        {
+          "chunk": {
+            "id": "d8d1ec8937b043e7ab63adf7493a7a74c191a4a7fc525b8b3a3bf1e3ff428080",
+            "document_id": "b8dbe67b1dc111e48e24a52a94893e68e7fb29d2abf1b11078b5fccd71c52823",
+            "ordinal": 1,
+            "text": "## Severity one acknowledgement A severity-one incident means a customer-facing service is completely unavailable. The on-call engineer must acknowledge severity-one incidents within 15 minutes. The incident commander opens a bridge and assigns a communications lead.",
+            "source": "incident_runbook.md",
+            "page": null,
+            "section": "Severity one acknowledgement"
+          },
+          "score": 4.103139489771277,
+          "method": "bm25"
+        },
+        {
+          "chunk": {
+            "id": "1910d6176633de8bc19d5461f0e08d199b167aa3569486e6f85c50a098442ce8",
+            "document_id": "00cd2d26077f8a001dd5e6100254d448f95547786e5c686699585b46ae6c904b",
+            "ordinal": 4,
+            "text": "## Asset audits IT performs a physical asset audit every six months. Asset records include serial number, assigned employee, location, and lifecycle status. Discrepancies are investigated within ten working days.",
+            "source": "procurement_policy.md",
+            "page": null,
+            "section": "Asset audits"
+          },
+          "score": 3.903354144148339,
+          "method": "bm25"
+        },
+        {
+          "chunk": {
+            "id": "560a18e3dd55a28f149392673e46cadb999bf4b73704b55003bcadc4f922689f",
+            "document_id": "00cd2d26077f8a001dd5e6100254d448f95547786e5c686699585b46ae6c904b",
+            "ordinal": 6,
+            "text": "## Emergency purchasing Emergency purchases needed to restore a critical service may be approved by the incident commander up to USD 2000. Procurement reviews emergency purchases on the next working day. An incident identifier must be attached to each purchase.",
+            "source": "procurement_policy.md",
+            "page": null,
+            "section": "Emergency purchasing"
+          },
+          "score": 3.742044208597276,
+          "method": "bm25"
+        },
+        {
+          "chunk": {
+            "id": "e9af419cd4e178dfa409492c7d3040955df802a52d0040c907bea76129204405",
+            "document_id": "98006632c3d68b5e981a282b83c2164c4291bbf5fefc7dba03794c964c61cf3e",
+            "ordinal": 6,
+            "text": "## Capacity alerts The platform alerts when CPU utilization stays above 80 percent for ten minutes. The on-call engineer checks request volume, resource saturation, and recent deployments before changing capacity. Autoscaling changes require a recorded change request.",
+            "source": "platform_guide.md",
+            "page": null,
+            "section": "Capacity alerts"
+          },
+          "score": 3.4847520116600563,
+          "method": "bm25"
+        }
+      ],
+      "recall@1": 1.0,
+      "recall@3": 1.0,
+      "recall@5": 1.0,
+      "reciprocal_rank": 1.0
+    },
+    {
+      "id": "unknown-01",
+      "question": "What is the company's parental leave allowance?",
+      "method": "bm25",
+      "expected_abstain": true,
+      "generation_status": "not_run",
+      "retrieval_ms": 3.7998000043444335,
+      "retrieved": [
+        {
+          "chunk": {
+            "id": "c74d819694f903b042204ee1a0290253498fea8337e78bb8f07a1c3e74d6ac68",
+            "document_id": "af5b7c8814cf32893266219207ff4933a43976163bf51bc569f5f63471cce907",
+            "ordinal": 1,
+            "text": "## Annual leave Full-time employees receive 24 days of paid annual leave per calendar year. Leave requests must be submitted in PeopleHub at least five working days before the first day of leave. Managers approve requests within two working days.",
+            "source": "people_policy.md",
+            "page": null,
+            "section": "Annual leave"
+          },
+          "score": 6.050822105226105,
+          "method": "bm25"
+        },
+        {
+          "chunk": {
+            "id": "5c8bd87f8b56322770e66252fd478dfe4fc77260b227127e90da28e23ec0ea00",
+            "document_id": "af5b7c8814cf32893266219207ff4933a43976163bf51bc569f5f63471cce907",
+            "ordinal": 3,
+            "text": "## Learning allowance Each employee has an annual learning allowance of USD 800. Eligible expenses include professional courses, books, and certification exams. Unused learning allowance expires on December 31 and cannot be carried forward.",
+            "source": "people_policy.md",
+            "page": null,
+            "section": "Learning allowance"
+          },
+          "score": 5.492980653490859,
+          "method": "bm25"
+        },
+        {
+          "chunk": {
+            "id": "aa180ce71548356596585cda4555049b451691dc242c002fc74a749e8d11aa8b",
+            "document_id": "9d94f19a3bbbe943b5c566ee710f68b7e4761eb239195d6108afc93bf82697c4",
+            "ordinal": 3,
+            "text": "## Data classification The four data classifications are Public, Internal, Confidential, and Restricted. Customer payment data is Restricted. The data owner assigns a classification before information is shared outside the company.",
+            "source": "security_standard.md",
+            "page": null,
+            "section": "Data classification"
+          },
+          "score": 4.891855483047439,
+          "method": "bm25"
+        },
+        {
+          "chunk": {
+            "id": "1899325b8effa4c0fc32e21dd3a4181195e1c52551eb2c77c7bbc1843e056970",
+            "document_id": "af5b7c8814cf32893266219207ff4933a43976163bf51bc569f5f63471cce907",
+            "ordinal": 6,
+            "text": "## Travel approval Domestic business travel requires approval from the employee's manager. International business travel additionally requires department director approval. Travel bookings must use the approved travel portal.",
+            "source": "people_policy.md",
+            "page": null,
+            "section": "Travel approval"
+          },
+          "score": 4.00228092856594,
+          "method": "bm25"
+        },
+        {
+          "chunk": {
+            "id": "55f56bf48a937ab2fe8f51d0836216c17c300a9baccd9670f30a1ac607b3719c",
+            "document_id": "af5b7c8814cf32893266219207ff4933a43976163bf51bc569f5f63471cce907",
+            "ordinal": 0,
+            "text": "# People policy Synthetic Northstar Works enterprise fixture, authored for this project. Not a real company policy.",
+            "source": "people_policy.md",
+            "page": null,
+            "section": "People policy"
+          },
+          "score": 3.1993097672063837,
+          "method": "bm25"
+        }
+      ],
+      "recall@1": null,
+      "recall@3": null,
+      "recall@5": null,
+      "reciprocal_rank": 0
+    },
+    {
+      "id": "unknown-02",
+      "question": "What is the office Wi-Fi password?",
+      "method": "bm25",
+      "expected_abstain": true,
+      "generation_status": "not_run",
+      "retrieval_ms": 4.012899997178465,
+      "retrieved": [
+        {
+          "chunk": {
+            "id": "ecbab9b7005eb466b4ad0ed22765dc59658e9f554ab5133ea60ea10a7d465e43",
+            "document_id": "af5b7c8814cf32893266219207ff4933a43976163bf51bc569f5f63471cce907",
+            "ordinal": 2,
+            "text": "## Remote work Employees may work remotely up to three days per week. The remaining two days are collaboration days at the assigned office. Exceptions require approval from the department director and are recorded in PeopleHub.",
+            "source": "people_policy.md",
+            "page": null,
+            "section": "Remote work"
+          },
+          "score": 3.7132302981897833,
+          "method": "bm25"
+        },
+        {
+          "chunk": {
+            "id": "aa180ce71548356596585cda4555049b451691dc242c002fc74a749e8d11aa8b",
+            "document_id": "9d94f19a3bbbe943b5c566ee710f68b7e4761eb239195d6108afc93bf82697c4",
+            "ordinal": 3,
+            "text": "## Data classification The four data classifications are Public, Internal, Confidential, and Restricted. Customer payment data is Restricted. The data owner assigns a classification before information is shared outside the company.",
+            "source": "security_standard.md",
+            "page": null,
+            "section": "Data classification"
+          },
+          "score": 2.3551454062001733,
+          "method": "bm25"
+        },
+        {
+          "chunk": {
+            "id": "bd23f3ad15b22ba366a46023ae03405a914f8473f08b82f8b8f51eb249972ea6",
+            "document_id": "9d94f19a3bbbe943b5c566ee710f68b7e4761eb239195d6108afc93bf82697c4",
+            "ordinal": 1,
+            "text": "## Access review Department managers review employee access every 90 days. Unnecessary access is removed within two working days of the review. The Security team records review completion in the access register.",
+            "source": "security_standard.md",
+            "page": null,
+            "section": "Access review"
+          },
+          "score": 1.8025334606828527,
+          "method": "bm25"
+        },
+        {
+          "chunk": {
+            "id": "e641ce854e62fa859e0450c73f7b10ccbc6f31acf1bdbfe9bb3ffc261593d49b",
+            "document_id": "b8dbe67b1dc111e48e24a52a94893e68e7fb29d2abf1b11078b5fccd71c52823",
+            "ordinal": 5,
+            "text": "## Escalation If a severity-one incident is not mitigated within 45 minutes, the incident commander escalates to the engineering director. The director decides whether to activate the business continuity plan. Escalation does not reset the acknowledgement timer.",
+            "source": "incident_runbook.md",
+            "page": null,
+            "section": "Escalation"
+          },
+          "score": 1.770286707145143,
+          "method": "bm25"
+        },
+        {
+          "chunk": {
+            "id": "94f2b8728a7d08ca611c817a077b38850e2ce0f4d0b5872168b8b065c0bcf62f",
+            "document_id": "9d94f19a3bbbe943b5c566ee710f68b7e4761eb239195d6108afc93bf82697c4",
+            "ordinal": 6,
+            "text": "## Offboarding IT disables departing employee accounts within four hours of the recorded departure time. The manager confirms ownership transfer for shared assets. Device return is tracked by People Operations.",
+            "source": "security_standard.md",
+            "page": null,
+            "section": "Offboarding"
+          },
+          "score": 1.7680360441479408,
+          "method": "bm25"
+        }
+      ],
+      "recall@1": null,
+      "recall@3": null,
+      "recall@5": null,
+      "reciprocal_rank": 0
+    },
+    {
+      "id": "people-01",
+      "question": "How many paid vacation days does a full-time employee receive?",
+      "method": "dense",
+      "expected_abstain": false,
+      "generation_status": "not_run",
+      "retrieval_ms": 22.01309999509249,
+      "retrieved": [
+        {
+          "chunk": {
+            "id": "c74d819694f903b042204ee1a0290253498fea8337e78bb8f07a1c3e74d6ac68",
+            "document_id": "af5b7c8814cf32893266219207ff4933a43976163bf51bc569f5f63471cce907",
+            "ordinal": 1,
+            "text": "## Annual leave Full-time employees receive 24 days of paid annual leave per calendar year. Leave requests must be submitted in PeopleHub at least five working days before the first day of leave. Managers approve requests within two working days.",
+            "source": "people_policy.md",
+            "page": null,
+            "section": "Annual leave"
+          },
+          "score": 0.46092987060546875,
+          "method": "dense"
+        },
+        {
+          "chunk": {
+            "id": "5c8bd87f8b56322770e66252fd478dfe4fc77260b227127e90da28e23ec0ea00",
+            "document_id": "af5b7c8814cf32893266219207ff4933a43976163bf51bc569f5f63471cce907",
+            "ordinal": 3,
+            "text": "## Learning allowance Each employee has an annual learning allowance of USD 800. Eligible expenses include professional courses, books, and certification exams. Unused learning allowance expires on December 31 and cannot be carried forward.",
+            "source": "people_policy.md",
+            "page": null,
+            "section": "Learning allowance"
+          },
+          "score": 0.3643988370895386,
+          "method": "dense"
+        },
+        {
+          "chunk": {
+            "id": "ecbab9b7005eb466b4ad0ed22765dc59658e9f554ab5133ea60ea10a7d465e43",
+            "document_id": "af5b7c8814cf32893266219207ff4933a43976163bf51bc569f5f63471cce907",
+            "ordinal": 2,
+            "text": "## Remote work Employees may work remotely up to three days per week. The remaining two days are collaboration days at the assigned office. Exceptions require approval from the department director and are recorded in PeopleHub.",
+            "source": "people_policy.md",
+            "page": null,
+            "section": "Remote work"
+          },
+          "score": 0.33021628856658936,
+          "method": "dense"
+        },
+        {
+          "chunk": {
+            "id": "94f2b8728a7d08ca611c817a077b38850e2ce0f4d0b5872168b8b065c0bcf62f",
+            "document_id": "9d94f19a3bbbe943b5c566ee710f68b7e4761eb239195d6108afc93bf82697c4",
+            "ordinal": 6,
+            "text": "## Offboarding IT disables departing employee accounts within four hours of the recorded departure time. The manager confirms ownership transfer for shared assets. Device return is tracked by People Operations.",
+            "source": "security_standard.md",
+            "page": null,
+            "section": "Offboarding"
+          },
+          "score": 0.3060687184333801,
+          "method": "dense"
+        },
+        {
+          "chunk": {
+            "id": "bd23f3ad15b22ba366a46023ae03405a914f8473f08b82f8b8f51eb249972ea6",
+            "document_id": "9d94f19a3bbbe943b5c566ee710f68b7e4761eb239195d6108afc93bf82697c4",
+            "ordinal": 1,
+            "text": "## Access review Department managers review employee access every 90 days. Unnecessary access is removed within two working days of the review. The Security team records review completion in the access register.",
+            "source": "security_standard.md",
+            "page": null,
+            "section": "Access review"
+          },
+          "score": 0.27301037311553955,
+          "method": "dense"
+        }
+      ],
+      "recall@1": 1.0,
+      "recall@3": 1.0,
+      "recall@5": 1.0,
+      "reciprocal_rank": 1.0
+    },
+    {
+      "id": "incident-01",
+      "question": "How quickly must an on-call engineer acknowledge a severity-one outage?",
+      "method": "dense",
+      "expected_abstain": false,
+      "generation_status": "not_run",
+      "retrieval_ms": 20.055699998920318,
+      "retrieved": [
+        {
+          "chunk": {
+            "id": "a69653c84f687ecb5f0283a866292582843de7c7e43420b30c7ea07ad0936b9e",
+            "document_id": "b8dbe67b1dc111e48e24a52a94893e68e7fb29d2abf1b11078b5fccd71c52823",
+            "ordinal": 2,
+            "text": "## Severity two acknowledgement A severity-two incident means a service is degraded but a workaround exists. The on-call engineer must acknowledge severity-two incidents within 60 minutes. The service owner coordinates recovery during business hours.",
+            "source": "incident_runbook.md",
+            "page": null,
+            "section": "Severity two acknowledgement"
+          },
+          "score": 0.8195323944091797,
+          "method": "dense"
+        },
+        {
+          "chunk": {
+            "id": "d8d1ec8937b043e7ab63adf7493a7a74c191a4a7fc525b8b3a3bf1e3ff428080",
+            "document_id": "b8dbe67b1dc111e48e24a52a94893e68e7fb29d2abf1b11078b5fccd71c52823",
+            "ordinal": 1,
+            "text": "## Severity one acknowledgement A severity-one incident means a customer-facing service is completely unavailable. The on-call engineer must acknowledge severity-one incidents within 15 minutes. The incident commander opens a bridge and assigns a communications lead.",
+            "source": "incident_runbook.md",
+            "page": null,
+            "section": "Severity one acknowledgement"
+          },
+          "score": 0.7794938087463379,
+          "method": "dense"
+        },
+        {
+          "chunk": {
+            "id": "e641ce854e62fa859e0450c73f7b10ccbc6f31acf1bdbfe9bb3ffc261593d49b",
+            "document_id": "b8dbe67b1dc111e48e24a52a94893e68e7fb29d2abf1b11078b5fccd71c52823",
+            "ordinal": 5,
+            "text": "## Escalation If a severity-one incident is not mitigated within 45 minutes, the incident commander escalates to the engineering director. The director decides whether to activate the business continuity plan. Escalation does not reset the acknowledgement timer.",
+            "source": "incident_runbook.md",
+            "page": null,
+            "section": "Escalation"
+          },
+          "score": 0.5297170281410217,
+          "method": "dense"
+        },
+        {
+          "chunk": {
+            "id": "7f17c0450605d806dc53dbcb98e28be2b121ce762db2c9d6b7430f7bab7051ba",
+            "document_id": "b8dbe67b1dc111e48e24a52a94893e68e7fb29d2abf1b11078b5fccd71c52823",
+            "ordinal": 3,
+            "text": "## Customer updates During a severity-one incident, the communications lead posts a customer status update every 30 minutes. Each update includes the impact, current mitigation, and time of the next update. Updates are published on the status page.",
+            "source": "incident_runbook.md",
+            "page": null,
+            "section": "Customer updates"
+          },
+          "score": 0.50579833984375,
+          "method": "dense"
+        },
+        {
+          "chunk": {
+            "id": "4fac6ae4b2c3e7d39d92d930fd76704f226e1d638fcbca15a0f16c42b152a9ac",
+            "document_id": "98006632c3d68b5e981a282b83c2164c4291bbf5fefc7dba03794c964c61cf3e",
+            "ordinal": 4,
+            "text": "## Rollback procedure If the error rate exceeds two percent for five consecutive minutes after a release, the release owner rolls back to the last healthy version. The rollback uses the release pipeline and is recorded in the change log.",
+            "source": "platform_guide.md",
+            "page": null,
+            "section": "Rollback procedure"
+          },
+          "score": 0.4680732488632202,
+          "method": "dense"
+        }
+      ],
+      "recall@1": 0.0,
+      "recall@3": 1.0,
+      "recall@5": 1.0,
+      "reciprocal_rank": 0.5
+    },
+    {
+      "id": "platform-01",
+      "question": "How long are production database snapshots kept?",
+      "method": "dense",
+      "expected_abstain": false,
+      "generation_status": "not_run",
+      "retrieval_ms": 17.283200002566446,
+      "retrieved": [
+        {
+          "chunk": {
+            "id": "b0b4b279b5d62d33433b5ccbe2f8e384b5d75cc379e512043cabaacdcccf7595",
+            "document_id": "98006632c3d68b5e981a282b83c2164c4291bbf5fefc7dba03794c964c61cf3e",
+            "ordinal": 1,
+            "text": "## Backup retention Production database snapshots are taken every six hours and retained for 35 days. Backups are encrypted at rest and stored in a separate failure domain. Platform Engineering owns backup monitoring.",
+            "source": "platform_guide.md",
+            "page": null,
+            "section": "Backup retention"
+          },
+          "score": 0.7126763463020325,
+          "method": "dense"
+        },
+        {
+          "chunk": {
+            "id": "6fd5f994d46d44e2e9c0d0ade8471e9f1622d511ffa8d80c9498559a3e69b971",
+            "document_id": "98006632c3d68b5e981a282b83c2164c4291bbf5fefc7dba03794c964c61cf3e",
+            "ordinal": 5,
+            "text": "## Log retention Application logs are retained for 14 days in searchable storage. Audit logs are retained for 365 days. Logs must not contain customer payment details, authentication credentials, or personal access tokens.",
+            "source": "platform_guide.md",
+            "page": null,
+            "section": "Log retention"
+          },
+          "score": 0.4515342116355896,
+          "method": "dense"
+        },
+        {
+          "chunk": {
+            "id": "1910d6176633de8bc19d5461f0e08d199b167aa3569486e6f85c50a098442ce8",
+            "document_id": "00cd2d26077f8a001dd5e6100254d448f95547786e5c686699585b46ae6c904b",
+            "ordinal": 4,
+            "text": "## Asset audits IT performs a physical asset audit every six months. Asset records include serial number, assigned employee, location, and lifecycle status. Discrepancies are investigated within ten working days.",
+            "source": "procurement_policy.md",
+            "page": null,
+            "section": "Asset audits"
+          },
+          "score": 0.41143107414245605,
+          "method": "dense"
+        },
+        {
+          "chunk": {
+            "id": "4fac6ae4b2c3e7d39d92d930fd76704f226e1d638fcbca15a0f16c42b152a9ac",
+            "document_id": "98006632c3d68b5e981a282b83c2164c4291bbf5fefc7dba03794c964c61cf3e",
+            "ordinal": 4,
+            "text": "## Rollback procedure If the error rate exceeds two percent for five consecutive minutes after a release, the release owner rolls back to the last healthy version. The rollback uses the release pipeline and is recorded in the change log.",
+            "source": "platform_guide.md",
+            "page": null,
+            "section": "Rollback procedure"
+          },
+          "score": 0.36439990997314453,
+          "method": "dense"
+        },
+        {
+          "chunk": {
+            "id": "bd23f3ad15b22ba366a46023ae03405a914f8473f08b82f8b8f51eb249972ea6",
+            "document_id": "9d94f19a3bbbe943b5c566ee710f68b7e4761eb239195d6108afc93bf82697c4",
+            "ordinal": 1,
+            "text": "## Access review Department managers review employee access every 90 days. Unnecessary access is removed within two working days of the review. The Security team records review completion in the access register.",
+            "source": "security_standard.md",
+            "page": null,
+            "section": "Access review"
+          },
+          "score": 0.26948750019073486,
+          "method": "dense"
+        }
+      ],
+      "recall@1": 1.0,
+      "recall@3": 1.0,
+      "recall@5": 1.0,
+      "reciprocal_rank": 1.0
+    },
+    {
+      "id": "security-01",
+      "question": "How often do department managers review employee access?",
+      "method": "dense",
+      "expected_abstain": false,
+      "generation_status": "not_run",
+      "retrieval_ms": 16.843400000652764,
+      "retrieved": [
+        {
+          "chunk": {
+            "id": "bd23f3ad15b22ba366a46023ae03405a914f8473f08b82f8b8f51eb249972ea6",
+            "document_id": "9d94f19a3bbbe943b5c566ee710f68b7e4761eb239195d6108afc93bf82697c4",
+            "ordinal": 1,
+            "text": "## Access review Department managers review employee access every 90 days. Unnecessary access is removed within two working days of the review. The Security team records review completion in the access register.",
+            "source": "security_standard.md",
+            "page": null,
+            "section": "Access review"
+          },
+          "score": 0.7739995718002319,
+          "method": "dense"
+        },
+        {
+          "chunk": {
+            "id": "1910d6176633de8bc19d5461f0e08d199b167aa3569486e6f85c50a098442ce8",
+            "document_id": "00cd2d26077f8a001dd5e6100254d448f95547786e5c686699585b46ae6c904b",
+            "ordinal": 4,
+            "text": "## Asset audits IT performs a physical asset audit every six months. Asset records include serial number, assigned employee, location, and lifecycle status. Discrepancies are investigated within ten working days.",
+            "source": "procurement_policy.md",
+            "page": null,
+            "section": "Asset audits"
+          },
+          "score": 0.3739946484565735,
+          "method": "dense"
+        },
+        {
+          "chunk": {
+            "id": "2b9da2e2c499af256a397b60259ef06bd1debb48e56793c24cddbddb86df3360",
+            "document_id": "b8dbe67b1dc111e48e24a52a94893e68e7fb29d2abf1b11078b5fccd71c52823",
+            "ordinal": 4,
+            "text": "## Post-incident review The incident commander schedules a blameless post-incident review within five working days after resolution. The review records the timeline, contributing factors, and corrective actions. Each corrective action has an owner and due date.",
+            "source": "incident_runbook.md",
+            "page": null,
+            "section": "Post-incident review"
+          },
+          "score": 0.37355679273605347,
+          "method": "dense"
+        },
+        {
+          "chunk": {
+            "id": "94f2b8728a7d08ca611c817a077b38850e2ce0f4d0b5872168b8b065c0bcf62f",
+            "document_id": "9d94f19a3bbbe943b5c566ee710f68b7e4761eb239195d6108afc93bf82697c4",
+            "ordinal": 6,
+            "text": "## Offboarding IT disables departing employee accounts within four hours of the recorded departure time. The manager confirms ownership transfer for shared assets. Device return is tracked by People Operations.",
+            "source": "security_standard.md",
+            "page": null,
+            "section": "Offboarding"
+          },
+          "score": 0.36197423934936523,
+          "method": "dense"
+        },
+        {
+          "chunk": {
+            "id": "ecbab9b7005eb466b4ad0ed22765dc59658e9f554ab5133ea60ea10a7d465e43",
+            "document_id": "af5b7c8814cf32893266219207ff4933a43976163bf51bc569f5f63471cce907",
+            "ordinal": 2,
+            "text": "## Remote work Employees may work remotely up to three days per week. The remaining two days are collaboration days at the assigned office. Exceptions require approval from the department director and are recorded in PeopleHub.",
+            "source": "people_policy.md",
+            "page": null,
+            "section": "Remote work"
+          },
+          "score": 0.3325449228286743,
+          "method": "dense"
+        }
+      ],
+      "recall@1": 1.0,
+      "recall@3": 1.0,
+      "recall@5": 1.0,
+      "reciprocal_rank": 1.0
+    },
+    {
+      "id": "support-01",
+      "question": "What initial response time is promised for premium support?",
+      "method": "dense",
+      "expected_abstain": false,
+      "generation_status": "not_run",
+      "retrieval_ms": 17.752699997799937,
+      "retrieved": [
+        {
+          "chunk": {
+            "id": "fd30f9c80e4439e591b2c8998538ac2f0153b2ad2665b9cd534636b6fe1375c7",
+            "document_id": "392caea753ca45f349e2c13d649d7c1a7e1e926ae3db029b1485c99fe48f7ed2",
+            "ordinal": 1,
+            "text": "## Premium response target Premium support tickets have a first-response target of one hour during contracted coverage. The support lead monitors breaches daily. First response means a human acknowledgement with an initial triage note.",
+            "source": "support_handbook.md",
+            "page": null,
+            "section": "Premium response target"
+          },
+          "score": 0.6856865882873535,
+          "method": "dense"
+        },
+        {
+          "chunk": {
+            "id": "bdfc5906a399653d29078bee4e389d181063cf632bc8ab4fc641a219a8f98a6a",
+            "document_id": "392caea753ca45f349e2c13d649d7c1a7e1e926ae3db029b1485c99fe48f7ed2",
+            "ordinal": 2,
+            "text": "## Standard response target Standard support tickets have a first-response target of eight business hours. Standard coverage is Monday through Friday, 09:00 to 17:00 UTC. Public holidays are excluded from the response clock.",
+            "source": "support_handbook.md",
+            "page": null,
+            "section": "Standard response target"
+          },
+          "score": 0.5772202014923096,
+          "method": "dense"
+        },
+        {
+          "chunk": {
+            "id": "7f17c0450605d806dc53dbcb98e28be2b121ce762db2c9d6b7430f7bab7051ba",
+            "document_id": "b8dbe67b1dc111e48e24a52a94893e68e7fb29d2abf1b11078b5fccd71c52823",
+            "ordinal": 3,
+            "text": "## Customer updates During a severity-one incident, the communications lead posts a customer status update every 30 minutes. Each update includes the impact, current mitigation, and time of the next update. Updates are published on the status page.",
+            "source": "incident_runbook.md",
+            "page": null,
+            "section": "Customer updates"
+          },
+          "score": 0.40865767002105713,
+          "method": "dense"
+        },
+        {
+          "chunk": {
+            "id": "a69653c84f687ecb5f0283a866292582843de7c7e43420b30c7ea07ad0936b9e",
+            "document_id": "b8dbe67b1dc111e48e24a52a94893e68e7fb29d2abf1b11078b5fccd71c52823",
+            "ordinal": 2,
+            "text": "## Severity two acknowledgement A severity-two incident means a service is degraded but a workaround exists. The on-call engineer must acknowledge severity-two incidents within 60 minutes. The service owner coordinates recovery during business hours.",
+            "source": "incident_runbook.md",
+            "page": null,
+            "section": "Severity two acknowledgement"
+          },
+          "score": 0.389162540435791,
+          "method": "dense"
+        },
+        {
+          "chunk": {
+            "id": "3e5bfe679c3e91f0081e1e6ebcea4770a77f9067335af101693cc17949c1b5c2",
+            "document_id": "392caea753ca45f349e2c13d649d7c1a7e1e926ae3db029b1485c99fe48f7ed2",
+            "ordinal": 3,
+            "text": "## Ticket closure A resolved support ticket is automatically closed after five calendar days without a customer reply. Customers may reopen a closed ticket within 14 days. Later follow-ups require a new ticket linked to the original.",
+            "source": "support_handbook.md",
+            "page": null,
+            "section": "Ticket closure"
+          },
+          "score": 0.3880712389945984,
+          "method": "dense"
+        }
+      ],
+      "recall@1": 1.0,
+      "recall@3": 1.0,
+      "recall@5": 1.0,
+      "reciprocal_rank": 1.0
+    },
+    {
+      "id": "procurement-01",
+      "question": "Who approves purchases costing between one thousand and ten thousand dollars?",
+      "method": "dense",
+      "expected_abstain": false,
+      "generation_status": "not_run",
+      "retrieval_ms": 19.836000006762333,
+      "retrieved": [
+        {
+          "chunk": {
+            "id": "3d786aa9e04204e8b63f030910c3576374a6689c8850bf097c03f3701bb30c54",
+            "document_id": "00cd2d26077f8a001dd5e6100254d448f95547786e5c686699585b46ae6c904b",
+            "ordinal": 1,
+            "text": "## Purchase approvals Purchases below USD 1000 require manager approval. Purchases from USD 1000 through USD 10000 require department director approval. Purchases above USD 10000 additionally require Finance director approval.",
+            "source": "procurement_policy.md",
+            "page": null,
+            "section": "Purchase approvals"
+          },
+          "score": 0.6508917212486267,
+          "method": "dense"
+        },
+        {
+          "chunk": {
+            "id": "d9e9d08068263faa6be4cfc9c55d0cdd430c070810e7af9ed18e0dd97de8b7fd",
+            "document_id": "00cd2d26077f8a001dd5e6100254d448f95547786e5c686699585b46ae6c904b",
+            "ordinal": 0,
+            "text": "# Procurement and inventory policy Synthetic Northstar Works enterprise fixture, authored for this project. All amounts and thresholds are fictional.",
+            "source": "procurement_policy.md",
+            "page": null,
+            "section": "Procurement and inventory policy"
+          },
+          "score": 0.4512002468109131,
+          "method": "dense"
+        },
+        {
+          "chunk": {
+            "id": "560a18e3dd55a28f149392673e46cadb999bf4b73704b55003bcadc4f922689f",
+            "document_id": "00cd2d26077f8a001dd5e6100254d448f95547786e5c686699585b46ae6c904b",
+            "ordinal": 6,
+            "text": "## Emergency purchasing Emergency purchases needed to restore a critical service may be approved by the incident commander up to USD 2000. Procurement reviews emergency purchases on the next working day. An incident identifier must be attached to each purchase.",
+            "source": "procurement_policy.md",
+            "page": null,
+            "section": "Emergency purchasing"
+          },
+          "score": 0.4219210743904114,
+          "method": "dense"
+        },
+        {
+          "chunk": {
+            "id": "8352cbaeca406f3e3c132b7713e05fa0a6d0f186b51efa67aa6eaea20c358655",
+            "document_id": "392caea753ca45f349e2c13d649d7c1a7e1e926ae3db029b1485c99fe48f7ed2",
+            "ordinal": 4,
+            "text": "## Refund authorization Support leads may authorize service credits up to USD 250 per customer per month. Higher credits require Finance manager approval. All credits must reference the originating ticket.",
+            "source": "support_handbook.md",
+            "page": null,
+            "section": "Refund authorization"
+          },
+          "score": 0.3230762481689453,
+          "method": "dense"
+        },
+        {
+          "chunk": {
+            "id": "39235f157808ddcf89e92803fee21c7dbf46ad80ad2b8630e42a9d1ce400aa71",
+            "document_id": "00cd2d26077f8a001dd5e6100254d448f95547786e5c686699585b46ae6c904b",
+            "ordinal": 2,
+            "text": "## Supplier payment Approved supplier invoices are paid within 30 calendar days of receipt of a valid invoice. The invoice must include a purchase order number. Finance resolves invoice discrepancies with Procurement.",
+            "source": "procurement_policy.md",
+            "page": null,
+            "section": "Supplier payment"
+          },
+          "score": 0.3198753595352173,
+          "method": "dense"
+        }
+      ],
+      "recall@1": 1.0,
+      "recall@3": 1.0,
+      "recall@5": 1.0,
+      "reciprocal_rank": 1.0
+    },
+    {
+      "id": "unknown-01",
+      "question": "What is the company's parental leave allowance?",
+      "method": "dense",
+      "expected_abstain": true,
+      "generation_status": "not_run",
+      "retrieval_ms": 17.991900000197347,
+      "retrieved": [
+        {
+          "chunk": {
+            "id": "5c8bd87f8b56322770e66252fd478dfe4fc77260b227127e90da28e23ec0ea00",
+            "document_id": "af5b7c8814cf32893266219207ff4933a43976163bf51bc569f5f63471cce907",
+            "ordinal": 3,
+            "text": "## Learning allowance Each employee has an annual learning allowance of USD 800. Eligible expenses include professional courses, books, and certification exams. Unused learning allowance expires on December 31 and cannot be carried forward.",
+            "source": "people_policy.md",
+            "page": null,
+            "section": "Learning allowance"
+          },
+          "score": 0.4898343086242676,
+          "method": "dense"
+        },
+        {
+          "chunk": {
+            "id": "c74d819694f903b042204ee1a0290253498fea8337e78bb8f07a1c3e74d6ac68",
+            "document_id": "af5b7c8814cf32893266219207ff4933a43976163bf51bc569f5f63471cce907",
+            "ordinal": 1,
+            "text": "## Annual leave Full-time employees receive 24 days of paid annual leave per calendar year. Leave requests must be submitted in PeopleHub at least five working days before the first day of leave. Managers approve requests within two working days.",
+            "source": "people_policy.md",
+            "page": null,
+            "section": "Annual leave"
+          },
+          "score": 0.40981703996658325,
+          "method": "dense"
+        },
+        {
+          "chunk": {
+            "id": "94f2b8728a7d08ca611c817a077b38850e2ce0f4d0b5872168b8b065c0bcf62f",
+            "document_id": "9d94f19a3bbbe943b5c566ee710f68b7e4761eb239195d6108afc93bf82697c4",
+            "ordinal": 6,
+            "text": "## Offboarding IT disables departing employee accounts within four hours of the recorded departure time. The manager confirms ownership transfer for shared assets. Device return is tracked by People Operations.",
+            "source": "security_standard.md",
+            "page": null,
+            "section": "Offboarding"
+          },
+          "score": 0.38123202323913574,
+          "method": "dense"
+        },
+        {
+          "chunk": {
+            "id": "55f56bf48a937ab2fe8f51d0836216c17c300a9baccd9670f30a1ac607b3719c",
+            "document_id": "af5b7c8814cf32893266219207ff4933a43976163bf51bc569f5f63471cce907",
+            "ordinal": 0,
+            "text": "# People policy Synthetic Northstar Works enterprise fixture, authored for this project. Not a real company policy.",
+            "source": "people_policy.md",
+            "page": null,
+            "section": "People policy"
+          },
+          "score": 0.2469085454940796,
+          "method": "dense"
+        },
+        {
+          "chunk": {
+            "id": "bd23f3ad15b22ba366a46023ae03405a914f8473f08b82f8b8f51eb249972ea6",
+            "document_id": "9d94f19a3bbbe943b5c566ee710f68b7e4761eb239195d6108afc93bf82697c4",
+            "ordinal": 1,
+            "text": "## Access review Department managers review employee access every 90 days. Unnecessary access is removed within two working days of the review. The Security team records review completion in the access register.",
+            "source": "security_standard.md",
+            "page": null,
+            "section": "Access review"
+          },
+          "score": 0.23121333122253418,
+          "method": "dense"
+        }
+      ],
+      "recall@1": null,
+      "recall@3": null,
+      "recall@5": null,
+      "reciprocal_rank": 0
+    },
+    {
+      "id": "unknown-02",
+      "question": "What is the office Wi-Fi password?",
+      "method": "dense",
+      "expected_abstain": true,
+      "generation_status": "not_run",
+      "retrieval_ms": 15.725800003565382,
+      "retrieved": [
+        {
+          "chunk": {
+            "id": "0e4d60abe9058bbef3af23ec9c29e9e044cd4d892ec72a39a2e0e30f15fc9763",
+            "document_id": "9d94f19a3bbbe943b5c566ee710f68b7e4761eb239195d6108afc93bf82697c4",
+            "ordinal": 2,
+            "text": "## Device encryption All company laptops must use full-disk encryption. Endpoint management checks encryption status daily. Devices that fail the check are isolated from internal systems until remediated.",
+            "source": "security_standard.md",
+            "page": null,
+            "section": "Device encryption"
+          },
+          "score": 0.3362848162651062,
+          "method": "dense"
+        },
+        {
+          "chunk": {
+            "id": "bd23f3ad15b22ba366a46023ae03405a914f8473f08b82f8b8f51eb249972ea6",
+            "document_id": "9d94f19a3bbbe943b5c566ee710f68b7e4761eb239195d6108afc93bf82697c4",
+            "ordinal": 1,
+            "text": "## Access review Department managers review employee access every 90 days. Unnecessary access is removed within two working days of the review. The Security team records review completion in the access register.",
+            "source": "security_standard.md",
+            "page": null,
+            "section": "Access review"
+          },
+          "score": 0.27619004249572754,
+          "method": "dense"
+        },
+        {
+          "chunk": {
+            "id": "94f2b8728a7d08ca611c817a077b38850e2ce0f4d0b5872168b8b065c0bcf62f",
+            "document_id": "9d94f19a3bbbe943b5c566ee710f68b7e4761eb239195d6108afc93bf82697c4",
+            "ordinal": 6,
+            "text": "## Offboarding IT disables departing employee accounts within four hours of the recorded departure time. The manager confirms ownership transfer for shared assets. Device return is tracked by People Operations.",
+            "source": "security_standard.md",
+            "page": null,
+            "section": "Offboarding"
+          },
+          "score": 0.24839872121810913,
+          "method": "dense"
+        },
+        {
+          "chunk": {
+            "id": "440f29ca94db29887d8177092b26fd5da6ad716dd72be42367a8d1a57b5e5d7e",
+            "document_id": "9d94f19a3bbbe943b5c566ee710f68b7e4761eb239195d6108afc93bf82697c4",
+            "ordinal": 5,
+            "text": "## Security reporting Employees report suspected phishing messages using the Report Phishing button in the mail client. They must not open attachments or forward suspicious messages to colleagues. The Security Operations queue receives the report.",
+            "source": "security_standard.md",
+            "page": null,
+            "section": "Security reporting"
+          },
+          "score": 0.2251453399658203,
+          "method": "dense"
+        },
+        {
+          "chunk": {
+            "id": "2736ad683f49b313838ae2d3818ef6a34e0a40f2d33691733411a3c602eb9f91",
+            "document_id": "9d94f19a3bbbe943b5c566ee710f68b7e4761eb239195d6108afc93bf82697c4",
+            "ordinal": 0,
+            "text": "# Security standard Synthetic Northstar Works enterprise fixture, authored for this project. Contains no real secrets.",
+            "source": "security_standard.md",
+            "page": null,
+            "section": "Security standard"
+          },
+          "score": 0.22485876083374023,
+          "method": "dense"
+        }
+      ],
+      "recall@1": null,
+      "recall@3": null,
+      "recall@5": null,
+      "reciprocal_rank": 0
+    }
+  ]
+}

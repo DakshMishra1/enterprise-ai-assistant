@@ -1,0 +1,47 @@
+{
+  "created_at": "2026-11-28T19:47:56.362736+00:00",
+  "client_report_date": "2026-11-29",
+  "test_results": {
+    "default_passed": 73,
+    "default_optional_deselected": 5,
+    "real_cpu_passed": 2,
+    "real_local_llm_and_application_passed": 3,
+    "default_environment": "new isolated venv, frozen offline dependencies, built wheel installed non-editably",
+    "dependency_compatibility": "135 packages checked; compatible",
+    "ruff_lint": "passed",
+    "ruff_format": "passed"
+  },
+  "http_status": {
+    "api": 200,
+    "generation": 200,
+    "frontend": 200,
+    "frontend_health": 200
+  },
+  "generation": {
+    "enabled": true,
+    "ready": true,
+    "model": "qwen2.5:3b",
+    "detail": "Local model is ready."
+  },
+  "application_checks_passed": 19,
+  "baseline_results_unchanged": true,
+  "docker": "unavailable; not built or run",
+  "hosted_ci": "not run; no authorized project repository connection identified",
+  "paid_api_calls": 0,
+  "public_deployment": false,
+  "approved_cleanup": {
+    "completed": true,
+    "removed": [
+      ".cache/model-tests-*",
+      ".cache/repro-install"
+    ],
+    "retained": [
+      "main environment",
+      "dependency cache",
+      "model downloads",
+      "runtime databases",
+      "wheel",
+      "all benchmark results"
+    ]
+  }
+}

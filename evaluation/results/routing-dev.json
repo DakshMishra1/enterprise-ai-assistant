@@ -1,0 +1,777 @@
+{
+  "created_at": "2026-11-27T20:32:03.863250+00:00",
+  "split": "dev",
+  "dataset_sha256": "bc3c1ba2f1316499504d5d229ef46f7a77cd52efbefe42458fe171b2e8b21188",
+  "configuration": {
+    "model": "qwen2.5:3b",
+    "method": "bm25",
+    "context_budget": 3000
+  },
+  "methodology": "Authored routing labels, not independent human review. Real graph, real local model and SQL; no mocked tool outputs.",
+  "summary": {
+    "questions": 8,
+    "deterministic_accuracy": 0.75,
+    "llm_accuracy": 0.375,
+    "fallbacks": 3,
+    "max_tool_calls": 2,
+    "workflow_median_ms": 1148.2558499992592
+  },
+  "per_question": [
+    {
+      "id": "route-01",
+      "question": "How many open tickets by department?",
+      "expected": {
+        "route": "sql",
+        "query_name": "open_tickets"
+      },
+      "deterministic": {
+        "route": "sql",
+        "query_name": "open_tickets",
+        "document_question": "How many open tickets by department?"
+      },
+      "llm_plan": {
+        "route": "both",
+        "query_name": "open_tickets",
+        "document_question": "How many open tickets by department?"
+      },
+      "deterministic_correct": true,
+      "llm_correct": false,
+      "workflow_ms": 1579.3763999972725,
+      "result": {
+        "answer": "The retrieved evidence does not support an answer.\n\nSynthetic operations results:\n[\n  {\n    \"department\": \"Customer Support\",\n    \"open_tickets\": 3\n  },\n  {\n    \"department\": \"Engineering\",\n    \"open_tickets\": 2\n  },\n  {\n    \"department\": \"Finance\",\n    \"open_tickets\": 1\n  }\n]",
+        "abstained": false,
+        "citations": [],
+        "passages": [
+          {
+            "chunk": {
+              "id": "d7e1a69607209e2556d9afccefb18db5d5990d5ac143c44c4fb598432adab199",
+              "document_id": "392caea753ca45f349e2c13d649d7c1a7e1e926ae3db029b1485c99fe48f7ed2",
+              "ordinal": 6,
+              "text": "## Handoff checklist At shift handoff, engineers record the current owner, customer impact, next action, and next update time for each open critical ticket. The incoming engineer explicitly accepts ownership in the ticketing system.",
+              "source": "support_handbook.md",
+              "page": null,
+              "section": "Handoff checklist"
+            },
+            "score": 2.7547200209058493,
+            "method": "bm25"
+          },
+          {
+            "chunk": {
+              "id": "440f29ca94db29887d8177092b26fd5da6ad716dd72be42367a8d1a57b5e5d7e",
+              "document_id": "9d94f19a3bbbe943b5c566ee710f68b7e4761eb239195d6108afc93bf82697c4",
+              "ordinal": 5,
+              "text": "## Security reporting Employees report suspected phishing messages using the Report Phishing button in the mail client. They must not open attachments or forward suspicious messages to colleagues. The Security Operations queue receives the report.",
+              "source": "security_standard.md",
+              "page": null,
+              "section": "Security reporting"
+            },
+            "score": 2.7162451403300873,
+            "method": "bm25"
+          },
+          {
+            "chunk": {
+              "id": "fd30f9c80e4439e591b2c8998538ac2f0153b2ad2665b9cd534636b6fe1375c7",
+              "document_id": "392caea753ca45f349e2c13d649d7c1a7e1e926ae3db029b1485c99fe48f7ed2",
+              "ordinal": 1,
+              "text": "## Premium response target Premium support tickets have a first-response target of one hour during contracted coverage. The support lead monitors breaches daily. First response means a human acknowledgement with an initial triage note.",
+              "source": "support_handbook.md",
+              "page": null,
+              "section": "Premium response target"
+            },
+            "score": 2.7162451403300873,
+            "method": "bm25"
+          },
+          {
+            "chunk": {
+              "id": "bdfc5906a399653d29078bee4e389d181063cf632bc8ab4fc641a219a8f98a6a",
+              "document_id": "392caea753ca45f349e2c13d649d7c1a7e1e926ae3db029b1485c99fe48f7ed2",
+              "ordinal": 2,
+              "text": "## Standard response target Standard support tickets have a first-response target of eight business hours. Standard coverage is Monday through Friday, 09:00 to 17:00 UTC. Public holidays are excluded from the response clock.",
+              "source": "support_handbook.md",
+              "page": null,
+              "section": "Standard response target"
+            },
+            "score": 2.6788302047188064,
+            "method": "bm25"
+          },
+          {
+            "chunk": {
+              "id": "94f2b8728a7d08ca611c817a077b38850e2ce0f4d0b5872168b8b065c0bcf62f",
+              "document_id": "9d94f19a3bbbe943b5c566ee710f68b7e4761eb239195d6108afc93bf82697c4",
+              "ordinal": 6,
+              "text": "## Offboarding IT disables departing employee accounts within four hours of the recorded departure time. The manager confirms ownership transfer for shared assets. Device return is tracked by People Operations.",
+              "source": "security_standard.md",
+              "page": null,
+              "section": "Offboarding"
+            },
+            "score": 2.574800027155055,
+            "method": "bm25"
+          }
+        ],
+        "sql": {
+          "query": "SELECT d.name AS department, COUNT(*) AS open_tickets FROM tickets AS t JOIN departments AS d ON d.id = t.department_id WHERE t.status = 'open' GROUP BY d.name ORDER BY d.name",
+          "columns": [
+            "department",
+            "open_tickets"
+          ],
+          "rows": [
+            [
+              "Customer Support",
+              3
+            ],
+            [
+              "Engineering",
+              2
+            ],
+            [
+              "Finance",
+              1
+            ]
+          ],
+          "truncated": false,
+          "evidence_id": "sql:operations:15d56d31e2fe8318"
+        },
+        "route": "both",
+        "warnings": [
+          "Only structured data is available; the policy part is unanswered."
+        ],
+        "routing_source": "llm",
+        "tool_calls": 2
+      }
+    },
+    {
+      "id": "route-02",
+      "question": "Show ticket counts by priority.",
+      "expected": {
+        "route": "sql",
+        "query_name": "ticket_priority"
+      },
+      "deterministic": {
+        "route": "sql",
+        "query_name": "ticket_priority",
+        "document_question": "Show ticket counts by priority."
+      },
+      "llm_plan": {
+        "route": "both",
+        "query_name": "ticket_priority",
+        "document_question": "Count ALL tickets grouped by priority, all statuses, entire snapshot."
+      },
+      "deterministic_correct": true,
+      "llm_correct": false,
+      "workflow_ms": 1163.8691999978619,
+      "result": {
+        "answer": "The retrieved evidence does not support an answer.\n\nSynthetic operations results:\n[\n  {\n    \"priority\": \"critical\",\n    \"tickets\": 3\n  },\n  {\n    \"priority\": \"high\",\n    \"tickets\": 3\n  },\n  {\n    \"priority\": \"low\",\n    \"tickets\": 2\n  },\n  {\n    \"priority\": \"normal\",\n    \"tickets\": 4\n  }\n]",
+        "abstained": false,
+        "citations": [],
+        "passages": [
+          {
+            "chunk": {
+              "id": "b3bf74815f4972a6412d21c39f649f5f209d639d54c44020d004e4a17bbe0a01",
+              "document_id": "98006632c3d68b5e981a282b83c2164c4291bbf5fefc7dba03794c964c61cf3e",
+              "ordinal": 0,
+              "text": "# Platform operations guide Synthetic Northstar Works enterprise fixture, authored for this project. All systems described are fictional.",
+              "source": "platform_guide.md",
+              "page": null,
+              "section": "Platform operations guide"
+            },
+            "score": 5.652103019364544,
+            "method": "bm25"
+          },
+          {
+            "chunk": {
+              "id": "cb2e9798352ac4702cf92355db7b064bd0bfc1a0dd2ff33ec6cc389a11699162",
+              "document_id": "392caea753ca45f349e2c13d649d7c1a7e1e926ae3db029b1485c99fe48f7ed2",
+              "ordinal": 5,
+              "text": "## Ticket priority Ticket priorities are critical, high, normal, and low. A complete service outage receives critical priority. The support lead can change priority after documenting the reason in a triage note.",
+              "source": "support_handbook.md",
+              "page": null,
+              "section": "Ticket priority"
+            },
+            "score": 5.582090420754905,
+            "method": "bm25"
+          },
+          {
+            "chunk": {
+              "id": "d9e9d08068263faa6be4cfc9c55d0cdd430c070810e7af9ed18e0dd97de8b7fd",
+              "document_id": "00cd2d26077f8a001dd5e6100254d448f95547786e5c686699585b46ae6c904b",
+              "ordinal": 0,
+              "text": "# Procurement and inventory policy Synthetic Northstar Works enterprise fixture, authored for this project. All amounts and thresholds are fictional.",
+              "source": "procurement_policy.md",
+              "page": null,
+              "section": "Procurement and inventory policy"
+            },
+            "score": 5.452374596318849,
+            "method": "bm25"
+          },
+          {
+            "chunk": {
+              "id": "0e4d60abe9058bbef3af23ec9c29e9e044cd4d892ec72a39a2e0e30f15fc9763",
+              "document_id": "9d94f19a3bbbe943b5c566ee710f68b7e4761eb239195d6108afc93bf82697c4",
+              "ordinal": 2,
+              "text": "## Device encryption All company laptops must use full-disk encryption. Endpoint management checks encryption status daily. Devices that fail the check are isolated from internal systems until remediated.",
+              "source": "security_standard.md",
+              "page": null,
+              "section": "Device encryption"
+            },
+            "score": 4.7043112644638425,
+            "method": "bm25"
+          },
+          {
+            "chunk": {
+              "id": "8352cbaeca406f3e3c132b7713e05fa0a6d0f186b51efa67aa6eaea20c358655",
+              "document_id": "392caea753ca45f349e2c13d649d7c1a7e1e926ae3db029b1485c99fe48f7ed2",
+              "ordinal": 4,
+              "text": "## Refund authorization Support leads may authorize service credits up to USD 250 per customer per month. Higher credits require Finance manager approval. All credits must reference the originating ticket.",
+              "source": "support_handbook.md",
+              "page": null,
+              "section": "Refund authorization"
+            },
+            "score": 4.633673715486036,
+            "method": "bm25"
+          }
+        ],
+        "sql": {
+          "query": "SELECT priority, COUNT(*) AS tickets FROM tickets GROUP BY priority ORDER BY priority",
+          "columns": [
+            "priority",
+            "tickets"
+          ],
+          "rows": [
+            [
+              "critical",
+              3
+            ],
+            [
+              "high",
+              3
+            ],
+            [
+              "low",
+              2
+            ],
+            [
+              "normal",
+              4
+            ]
+          ],
+          "truncated": false,
+          "evidence_id": "sql:operations:b45fea6821c792b3"
+        },
+        "route": "both",
+        "warnings": [
+          "Only structured data is available; the policy part is unanswered."
+        ],
+        "routing_source": "llm",
+        "tool_calls": 2
+      }
+    },
+    {
+      "id": "route-03",
+      "question": "What is the average first response time by department?",
+      "expected": {
+        "route": "sql",
+        "query_name": "response_times"
+      },
+      "deterministic": {
+        "route": "sql",
+        "query_name": "response_times",
+        "document_question": "What is the average first response time by department?"
+      },
+      "llm_plan": {
+        "route": "sql",
+        "query_name": "response_times",
+        "document_question": "Average actual first human response minutes grouped by department."
+      },
+      "deterministic_correct": true,
+      "llm_correct": true,
+      "workflow_ms": 660.6988000057754,
+      "result": {
+        "answer": "Synthetic operations results:\n[\n  {\n    \"department\": \"Customer Support\",\n    \"average_response_minutes\": 94.6\n  },\n  {\n    \"department\": \"Engineering\",\n    \"average_response_minutes\": 96.75\n  },\n  {\n    \"department\": \"Finance\",\n    \"average_response_minutes\": 163.33\n  }\n]",
+        "abstained": false,
+        "citations": [],
+        "passages": [],
+        "sql": {
+          "query": "SELECT d.name AS department, ROUND(AVG(t.first_response_minutes), 2) AS average_response_minutes FROM tickets AS t JOIN departments AS d ON d.id = t.department_id GROUP BY d.name ORDER BY d.name",
+          "columns": [
+            "department",
+            "average_response_minutes"
+          ],
+          "rows": [
+            [
+              "Customer Support",
+              94.6
+            ],
+            [
+              "Engineering",
+              96.75
+            ],
+            [
+              "Finance",
+              163.33
+            ]
+          ],
+          "truncated": false,
+          "evidence_id": "sql:operations:0fba0698f7e06c5e"
+        },
+        "route": "sql",
+        "warnings": [],
+        "routing_source": "llm",
+        "tool_calls": 1
+      }
+    },
+    {
+      "id": "route-04",
+      "question": "Show the inventory stock levels.",
+      "expected": {
+        "route": "sql",
+        "query_name": "inventory"
+      },
+      "deterministic": {
+        "route": "sql",
+        "query_name": "inventory",
+        "document_question": "Show the inventory stock levels."
+      },
+      "llm_plan": {
+        "route": "sql",
+        "query_name": "inventory",
+        "document_question": "Show the inventory stock levels."
+      },
+      "deterministic_correct": true,
+      "llm_correct": true,
+      "workflow_ms": 640.2536000023247,
+      "result": {
+        "answer": "Synthetic operations results:\n[\n  {\n    \"sku\": \"DOCK-USBC\",\n    \"name\": \"USB-C dock\",\n    \"available\": 6,\n    \"reserved\": 1,\n    \"reorder_threshold\": 8\n  },\n  {\n    \"sku\": \"HEAD-USB\",\n    \"name\": \"USB headset\",\n    \"available\": 30,\n    \"reserved\": 4,\n    \"reorder_threshold\": 15\n  },\n  {\n    \"sku\": \"LAP-STD\",\n    \"name\": \"Standard laptop\",\n    \"available\": 8,\n    \"reserved\": 3,\n    \"reorder_threshold\": 12\n  },\n  {\n    \"sku\": \"MON-27\",\n    \"name\": \"27 inch monitor\",\n    \"available\": 18,\n    \"reserved\": 2,\n    \"reorder_threshold\": 10\n  }\n]",
+        "abstained": false,
+        "citations": [],
+        "passages": [],
+        "sql": {
+          "query": "SELECT sku, name, available, reserved, reorder_threshold FROM inventory ORDER BY sku",
+          "columns": [
+            "sku",
+            "name",
+            "available",
+            "reserved",
+            "reorder_threshold"
+          ],
+          "rows": [
+            [
+              "DOCK-USBC",
+              "USB-C dock",
+              6,
+              1,
+              8
+            ],
+            [
+              "HEAD-USB",
+              "USB headset",
+              30,
+              4,
+              15
+            ],
+            [
+              "LAP-STD",
+              "Standard laptop",
+              8,
+              3,
+              12
+            ],
+            [
+              "MON-27",
+              "27 inch monitor",
+              18,
+              2,
+              10
+            ]
+          ],
+          "truncated": false,
+          "evidence_id": "sql:operations:9d5a98f754d17db7"
+        },
+        "route": "sql",
+        "warnings": [
+          "LLM routing unavailable or invalid; used deterministic routing."
+        ],
+        "routing_source": "fallback",
+        "tool_calls": 1
+      }
+    },
+    {
+      "id": "route-05",
+      "question": "Which products have insufficient available units compared with their recorded replenishment limit?",
+      "expected": {
+        "route": "sql",
+        "query_name": "low_stock"
+      },
+      "deterministic": {
+        "route": "documents",
+        "query_name": null,
+        "document_question": "Which products have insufficient available units compared with their recorded replenishment limit?"
+      },
+      "llm_plan": {
+        "route": "documents",
+        "query_name": null,
+        "document_question": "Which products have insufficient available units compared with their recorded replenishment limit?"
+      },
+      "deterministic_correct": false,
+      "llm_correct": false,
+      "workflow_ms": 1169.1141000046628,
+      "result": {
+        "answer": "The retrieved evidence does not support an answer.",
+        "abstained": true,
+        "citations": [],
+        "passages": [
+          {
+            "chunk": {
+              "id": "7e4be64a87655f3e93db7643a2cb427cdc48ca833f39bbab59037d14a1b475d0",
+              "document_id": "00cd2d26077f8a001dd5e6100254d448f95547786e5c686699585b46ae6c904b",
+              "ordinal": 3,
+              "text": "## Laptop reorder threshold The inventory coordinator reorders standard laptops when available stock falls below 12 units. The target stock level is 25 units. Reserved devices are excluded from available stock.",
+              "source": "procurement_policy.md",
+              "page": null,
+              "section": "Laptop reorder threshold"
+            },
+            "score": 9.664756196612425,
+            "method": "bm25"
+          },
+          {
+            "chunk": {
+              "id": "fd30f9c80e4439e591b2c8998538ac2f0153b2ad2665b9cd534636b6fe1375c7",
+              "document_id": "392caea753ca45f349e2c13d649d7c1a7e1e926ae3db029b1485c99fe48f7ed2",
+              "ordinal": 1,
+              "text": "## Premium response target Premium support tickets have a first-response target of one hour during contracted coverage. The support lead monitors breaches daily. First response means a human acknowledgement with an initial triage note.",
+              "source": "support_handbook.md",
+              "page": null,
+              "section": "Premium response target"
+            },
+            "score": 5.111235381373589,
+            "method": "bm25"
+          },
+          {
+            "chunk": {
+              "id": "84b81f45e6bd71cbed556d173a1da5bc429e2845b7c6c3bf14e4b366bbb565f0",
+              "document_id": "af5b7c8814cf32893266219207ff4933a43976163bf51bc569f5f63471cce907",
+              "ordinal": 5,
+              "text": "## Onboarding New employees complete security awareness training within their first seven calendar days. Equipment requests are filed by the hiring manager before the employee starts. People Operations owns the onboarding checklist.",
+              "source": "people_policy.md",
+              "page": null,
+              "section": "Onboarding"
+            },
+            "score": 3.3440876435019935,
+            "method": "bm25"
+          },
+          {
+            "chunk": {
+              "id": "bdfc5906a399653d29078bee4e389d181063cf632bc8ab4fc641a219a8f98a6a",
+              "document_id": "392caea753ca45f349e2c13d649d7c1a7e1e926ae3db029b1485c99fe48f7ed2",
+              "ordinal": 2,
+              "text": "## Standard response target Standard support tickets have a first-response target of eight business hours. Standard coverage is Monday through Friday, 09:00 to 17:00 UTC. Public holidays are excluded from the response clock.",
+              "source": "support_handbook.md",
+              "page": null,
+              "section": "Standard response target"
+            },
+            "score": 2.6788302047188064,
+            "method": "bm25"
+          },
+          {
+            "chunk": {
+              "id": "39235f157808ddcf89e92803fee21c7dbf46ad80ad2b8630e42a9d1ce400aa71",
+              "document_id": "00cd2d26077f8a001dd5e6100254d448f95547786e5c686699585b46ae6c904b",
+              "ordinal": 2,
+              "text": "## Supplier payment Approved supplier invoices are paid within 30 calendar days of receipt of a valid invoice. The invoice must include a purchase order number. Finance resolves invoice discrepancies with Procurement.",
+              "source": "procurement_policy.md",
+              "page": null,
+              "section": "Supplier payment"
+            },
+            "score": 2.499730654978841,
+            "method": "bm25"
+          }
+        ],
+        "sql": null,
+        "route": "documents",
+        "warnings": [
+          "LLM routing unavailable or invalid; used deterministic routing."
+        ],
+        "routing_source": "fallback",
+        "tool_calls": 1
+      }
+    },
+    {
+      "id": "route-06",
+      "question": "Please break down the requests still waiting for resolution across teams.",
+      "expected": {
+        "route": "sql",
+        "query_name": "open_tickets"
+      },
+      "deterministic": {
+        "route": "documents",
+        "query_name": null,
+        "document_question": "Please break down the requests still waiting for resolution across teams."
+      },
+      "llm_plan": {
+        "route": "both",
+        "query_name": "open_tickets",
+        "document_question": "Break down the requests still waiting for resolution across teams."
+      },
+      "deterministic_correct": false,
+      "llm_correct": false,
+      "workflow_ms": 1156.700899999123,
+      "result": {
+        "answer": "The retrieved evidence does not support an answer.\n\nSynthetic operations results:\n[\n  {\n    \"department\": \"Customer Support\",\n    \"open_tickets\": 3\n  },\n  {\n    \"department\": \"Engineering\",\n    \"open_tickets\": 2\n  },\n  {\n    \"department\": \"Finance\",\n    \"open_tickets\": 1\n  }\n]",
+        "abstained": false,
+        "citations": [],
+        "passages": [
+          {
+            "chunk": {
+              "id": "2b9da2e2c499af256a397b60259ef06bd1debb48e56793c24cddbddb86df3360",
+              "document_id": "b8dbe67b1dc111e48e24a52a94893e68e7fb29d2abf1b11078b5fccd71c52823",
+              "ordinal": 4,
+              "text": "## Post-incident review The incident commander schedules a blameless post-incident review within five working days after resolution. The review records the timeline, contributing factors, and corrective actions. Each corrective action has an owner and due date.",
+              "source": "incident_runbook.md",
+              "page": null,
+              "section": "Post-incident review"
+            },
+            "score": 3.6199530082560383,
+            "method": "bm25"
+          },
+          {
+            "chunk": {
+              "id": "c74d819694f903b042204ee1a0290253498fea8337e78bb8f07a1c3e74d6ac68",
+              "document_id": "af5b7c8814cf32893266219207ff4933a43976163bf51bc569f5f63471cce907",
+              "ordinal": 1,
+              "text": "## Annual leave Full-time employees receive 24 days of paid annual leave per calendar year. Leave requests must be submitted in PeopleHub at least five working days before the first day of leave. Managers approve requests within two working days.",
+              "source": "people_policy.md",
+              "page": null,
+              "section": "Annual leave"
+            },
+            "score": 3.570608027602677,
+            "method": "bm25"
+          },
+          {
+            "chunk": {
+              "id": "e4dd9f51832bf3579d8b415438a3d8d9164eca13dedaf2bd3be0d3ae0744eaf7",
+              "document_id": "9d94f19a3bbbe943b5c566ee710f68b7e4761eb239195d6108afc93bf82697c4",
+              "ordinal": 4,
+              "text": "## Vendor assessment Vendors processing Confidential or Restricted data require a security assessment before contract signature. Procurement requests the assessment. Security records the risk decision in the vendor register.",
+              "source": "security_standard.md",
+              "page": null,
+              "section": "Vendor assessment"
+            },
+            "score": 3.1996512863113935,
+            "method": "bm25"
+          },
+          {
+            "chunk": {
+              "id": "84b81f45e6bd71cbed556d173a1da5bc429e2845b7c6c3bf14e4b366bbb565f0",
+              "document_id": "af5b7c8814cf32893266219207ff4933a43976163bf51bc569f5f63471cce907",
+              "ordinal": 5,
+              "text": "## Onboarding New employees complete security awareness training within their first seven calendar days. Equipment requests are filed by the hiring manager before the employee starts. People Operations owns the onboarding checklist.",
+              "source": "people_policy.md",
+              "page": null,
+              "section": "Onboarding"
+            },
+            "score": 3.071080821384936,
+            "method": "bm25"
+          },
+          {
+            "chunk": {
+              "id": "4fac6ae4b2c3e7d39d92d930fd76704f226e1d638fcbca15a0f16c42b152a9ac",
+              "document_id": "98006632c3d68b5e981a282b83c2164c4291bbf5fefc7dba03794c964c61cf3e",
+              "ordinal": 4,
+              "text": "## Rollback procedure If the error rate exceeds two percent for five consecutive minutes after a release, the release owner rolls back to the last healthy version. The rollback uses the release pipeline and is recorded in the change log.",
+              "source": "platform_guide.md",
+              "page": null,
+              "section": "Rollback procedure"
+            },
+            "score": 1.6943304425988377,
+            "method": "bm25"
+          }
+        ],
+        "sql": {
+          "query": "SELECT d.name AS department, COUNT(*) AS open_tickets FROM tickets AS t JOIN departments AS d ON d.id = t.department_id WHERE t.status = 'open' GROUP BY d.name ORDER BY d.name",
+          "columns": [
+            "department",
+            "open_tickets"
+          ],
+          "rows": [
+            [
+              "Customer Support",
+              3
+            ],
+            [
+              "Engineering",
+              2
+            ],
+            [
+              "Finance",
+              1
+            ]
+          ],
+          "truncated": false,
+          "evidence_id": "sql:operations:15d56d31e2fe8318"
+        },
+        "route": "both",
+        "warnings": [
+          "Only structured data is available; the policy part is unanswered."
+        ],
+        "routing_source": "llm",
+        "tool_calls": 2
+      }
+    },
+    {
+      "id": "route-07",
+      "question": "What is the annual leave allowance?",
+      "expected": {
+        "route": "documents",
+        "query_name": null
+      },
+      "deterministic": {
+        "route": "documents",
+        "query_name": null,
+        "document_question": "What is the annual leave allowance?"
+      },
+      "llm_plan": {
+        "route": "abstain",
+        "query_name": null,
+        "document_question": "What is the annual leave allowance?"
+      },
+      "deterministic_correct": true,
+      "llm_correct": false,
+      "workflow_ms": 627.2376999986591,
+      "result": {
+        "answer": "The request cannot be answered with the approved tools.",
+        "abstained": true,
+        "citations": [],
+        "passages": [],
+        "sql": null,
+        "route": "abstain",
+        "warnings": [],
+        "routing_source": "llm",
+        "tool_calls": 0
+      }
+    },
+    {
+      "id": "route-08",
+      "question": "Which stock items are below the reorder level, and what is the laptop reorder policy?",
+      "expected": {
+        "route": "both",
+        "query_name": "low_stock"
+      },
+      "deterministic": {
+        "route": "both",
+        "query_name": "low_stock",
+        "document_question": "Which stock items are below the reorder level, and what is the laptop reorder policy?"
+      },
+      "llm_plan": {
+        "route": "both",
+        "query_name": "low_stock",
+        "document_question": "Which stock items are below the reorder level, and what is the laptop reorder policy?"
+      },
+      "deterministic_correct": true,
+      "llm_correct": true,
+      "workflow_ms": 1139.8107999993954,
+      "result": {
+        "answer": "The retrieved evidence does not support an answer.\n\nSynthetic operations results:\n[\n  {\n    \"sku\": \"DOCK-USBC\",\n    \"name\": \"USB-C dock\",\n    \"available\": 6,\n    \"reorder_threshold\": 8\n  },\n  {\n    \"sku\": \"LAP-STD\",\n    \"name\": \"Standard laptop\",\n    \"available\": 8,\n    \"reorder_threshold\": 12\n  }\n]",
+        "abstained": false,
+        "citations": [],
+        "passages": [
+          {
+            "chunk": {
+              "id": "7e4be64a87655f3e93db7643a2cb427cdc48ca833f39bbab59037d14a1b475d0",
+              "document_id": "00cd2d26077f8a001dd5e6100254d448f95547786e5c686699585b46ae6c904b",
+              "ordinal": 3,
+              "text": "## Laptop reorder threshold The inventory coordinator reorders standard laptops when available stock falls below 12 units. The target stock level is 25 units. Reserved devices are excluded from available stock.",
+              "source": "procurement_policy.md",
+              "page": null,
+              "section": "Laptop reorder threshold"
+            },
+            "score": 25.226701466629645,
+            "method": "bm25"
+          },
+          {
+            "chunk": {
+              "id": "d9e9d08068263faa6be4cfc9c55d0cdd430c070810e7af9ed18e0dd97de8b7fd",
+              "document_id": "00cd2d26077f8a001dd5e6100254d448f95547786e5c686699585b46ae6c904b",
+              "ordinal": 0,
+              "text": "# Procurement and inventory policy Synthetic Northstar Works enterprise fixture, authored for this project. All amounts and thresholds are fictional.",
+              "source": "procurement_policy.md",
+              "page": null,
+              "section": "Procurement and inventory policy"
+            },
+            "score": 5.6756280103592145,
+            "method": "bm25"
+          },
+          {
+            "chunk": {
+              "id": "aa180ce71548356596585cda4555049b451691dc242c002fc74a749e8d11aa8b",
+              "document_id": "9d94f19a3bbbe943b5c566ee710f68b7e4761eb239195d6108afc93bf82697c4",
+              "ordinal": 3,
+              "text": "## Data classification The four data classifications are Public, Internal, Confidential, and Restricted. Customer payment data is Restricted. The data owner assigns a classification before information is shared outside the company.",
+              "source": "security_standard.md",
+              "page": null,
+              "section": "Data classification"
+            },
+            "score": 4.808935477872938,
+            "method": "bm25"
+          },
+          {
+            "chunk": {
+              "id": "55f56bf48a937ab2fe8f51d0836216c17c300a9baccd9670f30a1ac607b3719c",
+              "document_id": "af5b7c8814cf32893266219207ff4933a43976163bf51bc569f5f63471cce907",
+              "ordinal": 0,
+              "text": "# People policy Synthetic Northstar Works enterprise fixture, authored for this project. Not a real company policy.",
+              "source": "people_policy.md",
+              "page": null,
+              "section": "People policy"
+            },
+            "score": 4.2370254859198155,
+            "method": "bm25"
+          },
+          {
+            "chunk": {
+              "id": "783507bd50e7896a689d822a7396a0d7072ee02086b4c6d72d7af7c8e25e7564",
+              "document_id": "98006632c3d68b5e981a282b83c2164c4291bbf5fefc7dba03794c964c61cf3e",
+              "ordinal": 2,
+              "text": "## Recovery targets The order service has a recovery time objective of two hours and a recovery point objective of six hours. A recovery exercise is performed quarterly. Results are recorded in the resilience register.",
+              "source": "platform_guide.md",
+              "page": null,
+              "section": "Recovery targets"
+            },
+            "score": 3.901692871753994,
+            "method": "bm25"
+          }
+        ],
+        "sql": {
+          "query": "SELECT sku, name, available, reorder_threshold FROM inventory WHERE available < reorder_threshold ORDER BY sku",
+          "columns": [
+            "sku",
+            "name",
+            "available",
+            "reorder_threshold"
+          ],
+          "rows": [
+            [
+              "DOCK-USBC",
+              "USB-C dock",
+              6,
+              8
+            ],
+            [
+              "LAP-STD",
+              "Standard laptop",
+              8,
+              12
+            ]
+          ],
+          "truncated": false,
+          "evidence_id": "sql:operations:6fda361c09ab8a32"
+        },
+        "route": "both",
+        "warnings": [
+          "Only structured data is available; the policy part is unanswered.",
+          "LLM routing unavailable or invalid; used deterministic routing."
+        ],
+        "routing_source": "fallback",
+        "tool_calls": 2
+      }
+    }
+  ]
+}

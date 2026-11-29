@@ -1,0 +1,16 @@
+{
+  "name": "Northstar Works policy-conflict challenge v1",
+  "synthetic": true,
+  "license": "CC0-1.0",
+  "origin": "Original fictional documents and questions authored for this project; no external private records.",
+  "as_of": "2026-11-01",
+  "documents": 25,
+  "development_questions": 12,
+  "heldout_questions": 40,
+  "difficulty": ["superseded and current policies", "regional scope", "service and category distractors", "semantic paraphrases", "multiple required answer facts", "adversarial attachment"],
+  "reference_verification": "Source/section/quotation resolution and answer-fact presence checked automatically; authored references are not independently human reviewed.",
+  "baseline_results_preserved": {
+    "evaluation/results/retrieval-dev.json": "ba8db3d1d15630281e31921ce75ab064a68440be06ba5b495cf92dee7cfa6a16",
+    "evaluation/results/retrieval-heldout.json": "a4f39dc62a007a7025285e23d876dda745ea0d2669e4943b2a4e410e2e3d60cd"
+  }
+}

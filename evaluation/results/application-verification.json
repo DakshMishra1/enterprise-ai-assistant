@@ -1,0 +1,301 @@
+{
+  "created_at": "2026-11-28T20:16:23.242986+00:00",
+  "model": "qwen2.5:3b",
+  "provider": "real local llama.cpp",
+  "checks": [
+    {
+      "name": "local_model_ready",
+      "passed": true,
+      "observed": {
+        "detail": "Local model is ready."
+      }
+    },
+    {
+      "name": "document_upload",
+      "passed": true,
+      "observed": {}
+    },
+    {
+      "name": "duplicate_detection",
+      "passed": true,
+      "observed": {}
+    },
+    {
+      "name": "index_reconciliation",
+      "passed": true,
+      "observed": {
+        "canonical_chunks": 42,
+        "indexed_chunks": 42,
+        "missing": 0,
+        "stale": 0,
+        "model": "sentence-transformers/all-MiniLM-L6-v2",
+        "revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41"
+      }
+    },
+    {
+      "name": "dense_retrieval",
+      "passed": true,
+      "observed": {
+        "top_source": "people_policy.md"
+      }
+    },
+    {
+      "name": "bm25_retrieval",
+      "passed": true,
+      "observed": {
+        "top_source": "platform_guide.md"
+      }
+    },
+    {
+      "name": "real_llm_answer",
+      "passed": true,
+      "observed": {
+        "answer": {
+          "answer": "Full-time employees receive 24 days of paid annual leave per calendar year.",
+          "abstained": false,
+          "citations": [
+            {
+              "chunk_id": "c74d819694f903b042204ee1a0290253498fea8337e78bb8f07a1c3e74d6ac68",
+              "source": "people_policy.md",
+              "page": null,
+              "section": "Annual leave",
+              "quote": "Full-time employees receive 24 days of paid annual leave per calendar year."
+            }
+          ],
+          "passages": [
+            {
+              "chunk": {
+                "id": "c74d819694f903b042204ee1a0290253498fea8337e78bb8f07a1c3e74d6ac68",
+                "document_id": "af5b7c8814cf32893266219207ff4933a43976163bf51bc569f5f63471cce907",
+                "ordinal": 1,
+                "text": "## Annual leave Full-time employees receive 24 days of paid annual leave per calendar year. Leave requests must be submitted in PeopleHub at least five working days before the first day of leave. Managers approve requests within two working days.",
+                "source": "people_policy.md",
+                "page": null,
+                "section": "Annual leave"
+              },
+              "score": 0.46092987060546875,
+              "method": "dense"
+            },
+            {
+              "chunk": {
+                "id": "5c8bd87f8b56322770e66252fd478dfe4fc77260b227127e90da28e23ec0ea00",
+                "document_id": "af5b7c8814cf32893266219207ff4933a43976163bf51bc569f5f63471cce907",
+                "ordinal": 3,
+                "text": "## Learning allowance Each employee has an annual learning allowance of USD 800. Eligible expenses include professional courses, books, and certification exams. Unused learning allowance expires on December 31 and cannot be carried forward.",
+                "source": "people_policy.md",
+                "page": null,
+                "section": "Learning allowance"
+              },
+              "score": 0.3643988370895386,
+              "method": "dense"
+            },
+            {
+              "chunk": {
+                "id": "ecbab9b7005eb466b4ad0ed22765dc59658e9f554ab5133ea60ea10a7d465e43",
+                "document_id": "af5b7c8814cf32893266219207ff4933a43976163bf51bc569f5f63471cce907",
+                "ordinal": 2,
+                "text": "## Remote work Employees may work remotely up to three days per week. The remaining two days are collaboration days at the assigned office. Exceptions require approval from the department director and are recorded in PeopleHub.",
+                "source": "people_policy.md",
+                "page": null,
+                "section": "Remote work"
+              },
+              "score": 0.33021628856658936,
+              "method": "dense"
+            },
+            {
+              "chunk": {
+                "id": "94f2b8728a7d08ca611c817a077b38850e2ce0f4d0b5872168b8b065c0bcf62f",
+                "document_id": "9d94f19a3bbbe943b5c566ee710f68b7e4761eb239195d6108afc93bf82697c4",
+                "ordinal": 6,
+                "text": "## Offboarding IT disables departing employee accounts within four hours of the recorded departure time. The manager confirms ownership transfer for shared assets. Device return is tracked by People Operations.",
+                "source": "security_standard.md",
+                "page": null,
+                "section": "Offboarding"
+              },
+              "score": 0.3060687184333801,
+              "method": "dense"
+            },
+            {
+              "chunk": {
+                "id": "bd23f3ad15b22ba366a46023ae03405a914f8473f08b82f8b8f51eb249972ea6",
+                "document_id": "9d94f19a3bbbe943b5c566ee710f68b7e4761eb239195d6108afc93bf82697c4",
+                "ordinal": 1,
+                "text": "## Access review Department managers review employee access every 90 days. Unnecessary access is removed within two working days of the review. The Security team records review completion in the access register.",
+                "source": "security_standard.md",
+                "page": null,
+                "section": "Access review"
+              },
+              "score": 0.27301037311553955,
+              "method": "dense"
+            }
+          ],
+          "sql": null,
+          "route": "documents",
+          "warnings": [],
+          "routing_source": "none",
+          "tool_calls": 0
+        }
+      }
+    },
+    {
+      "name": "citation_inspection",
+      "passed": true,
+      "observed": {}
+    },
+    {
+      "name": "unsupported_abstention",
+      "passed": true,
+      "observed": {}
+    },
+    {
+      "name": "sql_analytics",
+      "passed": true,
+      "observed": {
+        "result": {
+          "answer": "Synthetic operations results:\n[\n  {\n    \"department\": \"Customer Support\",\n    \"open_tickets\": 3\n  },\n  {\n    \"department\": \"Engineering\",\n    \"open_tickets\": 2\n  },\n  {\n    \"department\": \"Finance\",\n    \"open_tickets\": 1\n  }\n]",
+          "abstained": false,
+          "citations": [],
+          "passages": [],
+          "sql": {
+            "query": "SELECT d.name AS department, COUNT(*) AS open_tickets FROM tickets AS t JOIN departments AS d ON d.id = t.department_id WHERE t.status = 'open' GROUP BY d.name ORDER BY d.name",
+            "columns": [
+              "department",
+              "open_tickets"
+            ],
+            "rows": [
+              [
+                "Customer Support",
+                3
+              ],
+              [
+                "Engineering",
+                2
+              ],
+              [
+                "Finance",
+                1
+              ]
+            ],
+            "truncated": false,
+            "evidence_id": "sql:operations:15d56d31e2fe8318"
+          },
+          "route": "sql",
+          "warnings": [],
+          "routing_source": "deterministic",
+          "tool_calls": 1
+        }
+      }
+    },
+    {
+      "name": "combined_answer",
+      "passed": true,
+      "observed": {
+        "result": {
+          "answer": "## Laptop reorder threshold The inventory coordinator reorders standard laptops when available stock falls below 12 units. The target stock level is 25 units. Reserved devices are excluded from available stock.\n\nSynthetic operations results:\n[\n  {\n    \"sku\": \"DOCK-USBC\",\n    \"name\": \"USB-C dock\",\n    \"available\": 6,\n    \"reorder_threshold\": 8\n  },\n  {\n    \"sku\": \"LAP-STD\",\n    \"name\": \"Standard laptop\",\n    \"available\": 8,\n    \"reorder_threshold\": 12\n  }\n]",
+          "abstained": false,
+          "citations": [
+            {
+              "chunk_id": "7e4be64a87655f3e93db7643a2cb427cdc48ca833f39bbab59037d14a1b475d0",
+              "source": "procurement_policy.md",
+              "page": null,
+              "section": "Laptop reorder threshold",
+              "quote": "## Laptop reorder threshold The inventory coordinator reorders standard laptops when available stock falls below 12 units. The target stock level is 25 units. Reserved devices are excluded from available stock."
+            }
+          ],
+          "passages": [
+            {
+              "chunk": {
+                "id": "7e4be64a87655f3e93db7643a2cb427cdc48ca833f39bbab59037d14a1b475d0",
+                "document_id": "00cd2d26077f8a001dd5e6100254d448f95547786e5c686699585b46ae6c904b",
+                "ordinal": 3,
+                "text": "## Laptop reorder threshold The inventory coordinator reorders standard laptops when available stock falls below 12 units. The target stock level is 25 units. Reserved devices are excluded from available stock.",
+                "source": "procurement_policy.md",
+                "page": null,
+                "section": "Laptop reorder threshold"
+              },
+              "score": 6.787115888854624,
+              "method": "bm25"
+            }
+          ],
+          "sql": {
+            "query": "SELECT sku, name, available, reorder_threshold FROM inventory WHERE available < reorder_threshold ORDER BY sku",
+            "columns": [
+              "sku",
+              "name",
+              "available",
+              "reorder_threshold"
+            ],
+            "rows": [
+              [
+                "DOCK-USBC",
+                "USB-C dock",
+                6,
+                8
+              ],
+              [
+                "LAP-STD",
+                "Standard laptop",
+                8,
+                12
+              ]
+            ],
+            "truncated": false,
+            "evidence_id": "sql:operations:6fda361c09ab8a32"
+          },
+          "route": "both",
+          "warnings": [],
+          "routing_source": "deterministic",
+          "tool_calls": 2
+        }
+      }
+    },
+    {
+      "name": "invalid_upload_error",
+      "passed": true,
+      "observed": {}
+    },
+    {
+      "name": "streamlit_real_chat",
+      "passed": true,
+      "observed": {}
+    },
+    {
+      "name": "streamlit_expandable_citations",
+      "passed": true,
+      "observed": {}
+    },
+    {
+      "name": "streamlit_model_status",
+      "passed": true,
+      "observed": {}
+    },
+    {
+      "name": "document_deletion",
+      "passed": true,
+      "observed": {}
+    },
+    {
+      "name": "vector_deletion",
+      "passed": true,
+      "observed": {
+        "canonical_chunks": 35,
+        "indexed_chunks": 35,
+        "missing": 0,
+        "stale": 0,
+        "model": "sentence-transformers/all-MiniLM-L6-v2",
+        "revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41"
+      }
+    },
+    {
+      "name": "persistence_after_process_restart",
+      "passed": true,
+      "observed": {}
+    },
+    {
+      "name": "persistent_semantic_retrieval",
+      "passed": true,
+      "observed": {}
+    }
+  ],
+  "status": "passed"
+}

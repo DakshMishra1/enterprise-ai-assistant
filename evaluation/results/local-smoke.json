@@ -1,0 +1,26 @@
+{
+  "created_at": "2026-11-27T20:10:43.499820+00:00",
+  "verification": "real localhost API and Streamlit HTTP; no browser QA or live LLM",
+  "backend": {
+    "status": "ok",
+    "generation_enabled": false,
+    "llm_model": "qwen2.5:3b",
+    "scope": "local-single-user"
+  },
+  "index": {
+    "canonical_chunks": 42,
+    "indexed_chunks": 42,
+    "missing": 0,
+    "stale": 0,
+    "model": "sentence-transformers/all-MiniLM-L6-v2",
+    "revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41"
+  },
+  "documents": 6,
+  "dense_top_source": "people_policy.md",
+  "dense_top_section": "Annual leave",
+  "sql_open_tickets": 6,
+  "generation_disabled_handled": true,
+  "streamlit_http": 200,
+  "streamlit_health": "ok",
+  "smoke_seconds": 36.238
+}

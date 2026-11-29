@@ -1,0 +1,5 @@
+# Keep source and synthetic corpus line endings consistent across checkouts.
+* text=auto eol=lf
+
+# Preserve the recorded result bytes, including their original line endings.
+evaluation/results/*.json -text !eol

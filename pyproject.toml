@@ -1,0 +1,58 @@
+[build-system]
+requires = ["hatchling>=1.27,<2"]
+build-backend = "hatchling.build"
+
+[project]
+name = "enterprise-ai-assistant"
+version = "0.1.0"
+description = "Local enterprise evidence retrieval and controlled operations assistant"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+  "pymupdf>=1.26,<1.28",
+  "pydantic-settings>=2.8,<3",
+  "sentence-transformers>=5.1,<6",
+  "huggingface-hub>=0.34,<1",
+  "transformers>=4.45,<5",
+  "torch>=2.6,<3",
+  "chromadb>=1.0,<2",
+  "rank-bm25>=0.2.2,<0.3",
+  "fastapi>=0.115,<1",
+  "uvicorn>=0.34,<1",
+  "python-multipart>=0.0.20,<1",
+  "httpx>=0.28,<1",
+  "streamlit>=1.45,<2",
+  "langgraph>=1.0,<2",
+  "sqlglot>=27,<31",
+]
+
+[project.scripts]
+enterprise-ai = "enterprise_ai.cli:main"
+
+[dependency-groups]
+dev = ["pytest>=8.3,<10", "ruff>=0.11,<1"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/enterprise_ai"]
+
+[tool.uv.sources]
+torch = [{ index = "pytorch-cpu" }]
+
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra -m 'not model and not live'"
+markers = [
+  "model: real CPU model download and semantic retrieval",
+  "live: explicitly enabled real LLM test (may incur charges)",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM"]

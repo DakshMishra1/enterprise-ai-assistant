@@ -1,0 +1,9 @@
+{
+  "name": "Northstar Works synthetic enterprise fixtures",
+  "synthetic": true,
+  "origin": "Original fictional documents, questions, and SQL seed data authored for this project. No private or scraped company information.",
+  "license": "CC0-1.0",
+  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "scope": ["sample_documents", "sample_database", "../evaluation/datasets"],
+  "note": "This dedication covers original fixtures only. Embedding model and software dependencies retain their respective licenses."
+}

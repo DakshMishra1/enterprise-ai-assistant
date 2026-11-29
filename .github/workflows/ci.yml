@@ -1,0 +1,43 @@
+name: Python checks
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      run_model:
+        description: Download pinned public model and run real CPU integration test
+        type: boolean
+        default: false
+permissions:
+  contents: read
+jobs:
+  checks:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@68559e99cc807c1eb7e9238fd43a15bba460eec2 # v10.3.3
+        with:
+          version: "0.10.6"
+          enable-cache: true
+      - run: uv sync --frozen
+      - run: uv run --frozen ruff check src tests frontend evaluation scripts
+      - run: uv run --frozen ruff format --check src tests frontend evaluation scripts
+      - run: uv run --frozen pytest -q
+  real-cpu-retrieval:
+    if: github.event_name == 'workflow_dispatch' && inputs.run_model
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@68559e99cc807c1eb7e9238fd43a15bba460eec2 # v10.3.3
+        with:
+          version: "0.10.6"
+      - run: uv sync --frozen
+      - run: uv run --frozen pytest -m model -q
