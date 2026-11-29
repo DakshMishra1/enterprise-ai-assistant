@@ -196,9 +196,9 @@ Local audit runs on 29 November 2026 used Windows x64 and CPython 3.12.12.
 | Lock, wheel and compatibility | Frozen lock checked offline. Built a wheel, installed it non-editably into a fresh Python 3.12.12 environment from the frozen cache, and passed all 76 default tests. `uv pip check` found all 135 installed packages compatible |
 | Ruff | Lint and format checks passed |
 | Startup smoke | The pinned model list, API health and generation readiness, Streamlit page and Streamlit health returned HTTP 200. The model server omitted the allow-origin header for a foreign origin |
-| GitHub Actions | Windows/Ubuntu workflow YAML checked locally with pinned Node 24 action revisions. The final check found no GitHub repository at the intended target, so both hosted jobs remain unverified. Real CPU integration is available through manual `run_model` |
-| Docker | The Linux build installed 132 frozen packages, then the system drive filled during recursive ownership changes. The Dockerfile now assigns ownership only to writable directories. Compose configuration passed on 30 November 2026, when the Linux engine was unavailable. Rebuild, container execution, persistence and host LLM connectivity are unverified |
-| Dependency advisory check | On 30 November 2026, OSV returned advisory matches for ChromaDB 1.5.9 and Transformers 4.57.6 across 137 distinct locked package versions queried. Dependency compatibility passed. Advisory remediation and application-level reachability remain open |
+| GitHub Actions | Windows/Ubuntu workflow YAML checked locally with pinned Node 24 action revisions. Hosted results are pending. Real CPU integration is available through manual `run_model` |
+| Docker | The Linux build installed 132 frozen packages, then the system drive filled during recursive ownership changes. The Dockerfile now assigns ownership only to writable directories. Compose configuration passed, and Docker Engine 29.9.3 was reachable during the publication audit. No completed project image or container was found. Rebuild, container execution, persistence and host LLM connectivity are unverified |
+| Dependency advisory check | OSV matched only ChromaDB 1.5.9 after the upgrade to Transformers 5.10.1 and Hugging Face Hub 1.5.0. The rescan queried 137 distinct locked package versions. `uv pip check` passed for all 136 installed packages |
 
 ```powershell
 uv run --frozen pytest -q
@@ -227,7 +227,33 @@ docker compose --env-file .env.example ps
 
 Compose configures an unprivileged image user and publishes the [UI](http://127.0.0.1:8501) and [API health endpoint](http://127.0.0.1:8000/health) on loopback. Streamlit uses `http://api:8000` on the private Compose network. Separate named volumes hold runtime databases, the vector index and the model cache. Stop the services with `docker compose --env-file .env.example down` to preserve those volumes. The host llama.cpp endpoint remains loopback-only. Container health, service communication, persistence across recreation, and host LLM access remain unverified. The focused host regression suite passed 57 tests.
 
-Keep Chroma embedded in the local process and load only trusted model artifacts. The advisory scan covered locked Python package versions. Container base-image packages and the standalone llama.cpp runtime were outside its scope. [OSV batch API](https://google.github.io/osv.dev/post-v1-querybatch/) · [Example ChromaDB advisory](https://osv.dev/vulnerability/GHSA-2wm9-hf6c-p5cr) · [Example Transformers advisory](https://osv.dev/vulnerability/GHSA-29pf-2h5f-8g72)
+### Dependency advisory review
+
+The 30 November 2026 review found four distinct ChromaDB CVEs across eight OSV records. Each affects the locked `chromadb==1.5.9`, the latest published PyPI release checked. The advisories list no fixed release. [ChromaDB release metadata](https://pypi.org/project/chromadb/1.5.9/) · [OSV batch API](https://google.github.io/osv.dev/post-v1-querybatch/)
+
+| ChromaDB advisory | Affected range | Prerequisite |
+| --- | --- | --- |
+| [CVE-2026-45829](https://github.com/advisories/GHSA-f4j7-r4q5-qw2c) | 1.0.0–1.5.9 | A reachable Chroma HTTP server accepting unauthenticated collection creation and untrusted embedding model configuration |
+| [CVE-2026-45830](https://github.com/advisories/GHSA-2wm9-hf6c-p5cr) | 0.4.17–1.5.9 | An authenticated Chroma server user able to request another tenant's collection |
+| [CVE-2026-45831](https://github.com/advisories/GHSA-xph7-9rjv-w5fr) | 0.5.0–1.5.9 | A Chroma server using SimpleRBAC with action permissions that should be restricted to a tenant or collection |
+| [CVE-2026-45833](https://github.com/advisories/GHSA-36p7-vc44-83pf) | 0.4.17–1.5.9 | An authenticated Chroma server user with collection-update permission and control of the embedding model configuration |
+
+These server paths are absent from the supported deployment. FastAPI uses Chroma's embedded `PersistentClient` with `embedding_function=None` and passes vectors computed by the application. It exposes document and retrieval endpoints, with no interface for requester-supplied collection configuration. Keep Chroma embedded, protect the runtime directory and model cache from untrusted writers, and keep the application on loopback.
+
+The old Transformers lock matched six distinct CVEs. The highest explicitly listed fix was 5.10.0, which PyPI yanked. The lock uses 5.10.1 and its required Hub 1.x dependency. The rescan returned zero matches for the new Transformers and Hub versions. [Transformers 5.10.1 metadata](https://pypi.org/project/transformers/5.10.1/)
+
+| Transformers advisory | Reported affected versions and fix | Affected operation |
+| --- | --- | --- |
+| [CVE-2025-14929](https://osv.dev/vulnerability/PYSEC-2025-217) | Through 5.0.0rc0 in OSV, with no explicit fixed release in that record | X-CLIP conversion of an untrusted checkpoint |
+| [CVE-2026-1839](https://github.com/advisories/GHSA-69w3-r845-3855) | Below 5.0.0rc3 in GHSA, fixed in 5.0.0rc3 | Trainer resume from an untrusted checkpoint with PyTorch below 2.6 |
+| [CVE-2026-4372](https://github.com/advisories/GHSA-29pf-2h5f-8g72) | Below 5.3.0, fixed in 5.3.0 | Causal-LM loading from an untrusted model configuration |
+| [CVE-2026-5241](https://github.com/advisories/GHSA-fgcw-684q-jj6r) | Below 5.5.0 in GHSA, fixed in 5.5.0 | LightGlue initialization with an untrusted model configuration |
+| [CVE-2026-80047](https://github.com/advisories/GHSA-x9r9-c232-4q39) | 4.49.0–5.8.1, with no explicit fixed release in the GHSA record | Loading custom generation code from a remote model |
+| [CVE-2026-9856](https://github.com/advisories/GHSA-xrqw-3rrv-vx5w) | Below 5.10.0, fixed in 5.10.0 | Exporting a pretrained tokenizer with untrusted chat-template names |
+
+The app uses Transformers for inference with the pinned CPU MiniLM encoder. The model is loaded from the local snapshot with remote code disabled, and chat generation runs separately through llama.cpp. The application performs none of the training, model conversion, alternate model loading, custom generation, or export operations in the table. Load only trusted model snapshots if overriding the model configuration. The scan covered locked Python package versions. Container base-image packages and the standalone llama.cpp runtime were outside its scope.
+
+After the upgrade, 76 default tests, two real CPU embedding tests, and three live local llama.cpp tests passed. A targeted before-and-after check with the cached pinned snapshot produced bit-identical vectors for 42 sample passages and six queries, plus identical dense top-five results for all six queries. The 16 historical evaluation JSON files retain their original bytes.
 
 **Licensing.** The project source is MIT and original synthetic fixtures are CC0-1.0. Dependencies and models retain their upstream terms. PyMuPDF/MuPDF are AGPL or commercially licensed. Review those obligations before distributing a container with PyMuPDF. MiniLM is Apache-2.0 and llama.cpp is MIT. The pinned Qwen GGUF is licensed for non-commercial research or evaluation. Commercial model use requires a separate license. The repository excludes model weights. [Project license](LICENSE) · [Fixture provenance](data/provenance.json) · [PyMuPDF license](https://pymupdf.readthedocs.io/en/latest/about.html#license-and-copyright) · [MiniLM license](https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2) · [llama.cpp license](https://github.com/ggml-org/llama.cpp/blob/b12816/LICENSE) · [Qwen license](https://huggingface.co/Qwen/Qwen2.5-3B-Instruct-GGUF/blob/7dabda4d13d513e3e842b20f0d435c732f172cbe/LICENSE)
 
