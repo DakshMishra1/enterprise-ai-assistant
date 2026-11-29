@@ -1,5 +1,7 @@
 # Enterprise AI Knowledge & Operations Assistant
 
+[![Python checks](https://github.com/DakshMishra1/enterprise-ai-assistant/actions/workflows/ci.yml/badge.svg?branch=main&event=push)](https://github.com/DakshMishra1/enterprise-ai-assistant/actions/workflows/ci.yml)
+
 A local, single-user assistant for searching enterprise documents, answering with source quotations, and querying a fictional operations database. It ingests PDF, UTF-8 TXT, and Markdown, compares BM25 and semantic retrieval over the same passages, and can combine document evidence with a bounded SQL report. The included corpora and operational records are synthetic. Local Windows execution is verified.
 
 ## Features and architecture
@@ -196,7 +198,7 @@ Local audit runs on 29 November 2026 used Windows x64 and CPython 3.12.12.
 | Lock, wheel and compatibility | Frozen lock checked offline. Built a wheel, installed it non-editably into a fresh Python 3.12.12 environment from the frozen cache, and passed all 76 default tests. `uv pip check` found all 135 installed packages compatible |
 | Ruff | Lint and format checks passed |
 | Startup smoke | The pinned model list, API health and generation readiness, Streamlit page and Streamlit health returned HTTP 200. The model server omitted the allow-origin header for a foreign origin |
-| GitHub Actions | Windows/Ubuntu workflow YAML checked locally with pinned Node 24 action revisions. Hosted results are pending. Real CPU integration is available through manual `run_model` |
+| GitHub Actions | **76 default tests passed on each host**, Windows and Ubuntu. The manual Ubuntu job passed **2 real CPU embedding tests**. [Windows/Ubuntu run](https://github.com/DakshMishra1/enterprise-ai-assistant/actions/runs/46299964077) · [Real CPU embedding job](https://github.com/DakshMishra1/enterprise-ai-assistant/actions/runs/46300028069/job/141462586467) |
 | Docker | The Linux build installed 132 frozen packages, then the system drive filled during recursive ownership changes. The Dockerfile now assigns ownership only to writable directories. Compose configuration passed, and Docker Engine 29.9.3 was reachable during the publication audit. No completed project image or container was found. Rebuild, container execution, persistence and host LLM connectivity are unverified |
 | Dependency advisory check | OSV matched only ChromaDB 1.5.9 after the upgrade to Transformers 5.10.1 and Hugging Face Hub 1.5.0. The rescan queried 137 distinct locked package versions. `uv pip check` passed for all 136 installed packages |
 
