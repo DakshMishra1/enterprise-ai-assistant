@@ -2,7 +2,33 @@
 
 [![Python checks](https://github.com/DakshMishra1/enterprise-ai-assistant/actions/workflows/ci.yml/badge.svg?branch=main&event=push)](https://github.com/DakshMishra1/enterprise-ai-assistant/actions/workflows/ci.yml)
 
-A local, single-user assistant for searching enterprise documents, answering with source quotations, and querying a fictional operations database. It ingests PDF, UTF-8 TXT, and Markdown, compares BM25 and semantic retrieval over the same passages, and can combine document evidence with a bounded SQL report. The included corpora and operational records are synthetic. Local Windows execution is verified.
+Search enterprise policies, ask questions with verifiable source quotations, and run read-only operations reports from one local Streamlit app. The demo runs on synthetic documents and a fictional operations database.
+
+## At a glance
+
+- **Answers with sources.** A local Qwen model selects quotations. The API verifies the text and citation, and supports abstention when evidence is insufficient.
+- **Two retrieval methods over one corpus.** Compare BM25 with CPU MiniLM embeddings. SQLite stores the passages, and Chroma maintains a rebuildable vector index.
+- **Policy and operations in one answer.** A bounded LangGraph workflow combines document evidence with one of six predefined SQL reports. Live regression tests verified a combined answer and persistence after an API restart.
+
+| Verified result | Scope |
+| --- | --- |
+| **100% Recall@3** with dense retrieval | Original policy-conflict challenge, 30 answerable held-out questions across 25 documents |
+| **75.0% original** and **92.5% follow-up** reference-match proxy | Dense retrieval plus Qwen on 40 questions. The follow-up reused the observed split as a regression check |
+| **76 default tests passed per OS**, plus **2 real embedding tests** | Hosted Windows and Ubuntu CI. The real embedding job ran on Ubuntu |
+
+## Contents
+
+[Demonstration](#demonstration) · [Features and architecture](#features-and-architecture) · [Repository map](#repository-map) · [Install and run](#install-and-run) · [Benchmarks](#benchmarks) · [Security and operational limits](#security-storage-and-operational-limits) · [Verification and packaging](#verification-and-packaging) · [Dependency advisory review](#dependency-advisory-review)
+
+## Demonstration
+
+In **Operations** mode with **BM25** retrieval, ask:
+
+> Which stock items are below the reorder level, and what is the laptop reorder policy?
+
+The demo returns the below-threshold rows for `DOCK-USBC` and `LAP-STD` and quotes the procurement policy’s 12-unit laptop threshold. The citation opens the source passage, and **Structured data provenance** shows the SQL and returned rows. [Run the demo locally](#install-and-run) · [Recorded verification](evaluation/results/application-verification.json)
+
+![Live Streamlit demo showing a quoted laptop reorder policy, two matching SQL rows, and a procurement policy citation](docs/images/operations-demo.png)
 
 ## Features and architecture
 
@@ -59,7 +85,7 @@ flowchart LR
 
 ## Install and run
 
-Install uv (verified with **0.10.6**) and run from the repository root. Windows x64 with CPython **3.12.12** is verified. The lock includes CPU PyTorch wheels for Linux x64 and Apple Silicon macOS 14+ as well. Those platforms were reviewed statically for portability and were outside the execution environment. The pinned helper is Windows x64/Vulkan specific. Initial setup requires network access and disk space for dependencies and model caches. [uv installation](https://docs.astral.sh/uv/getting-started/installation/)
+Install uv (verified with **0.10.6**) and run from the repository root. The local app was verified on Windows x64 with CPython **3.12.12**. Hosted Ubuntu verification covers the default and real embedding tests. The lock also includes CPU PyTorch wheels for Apple Silicon macOS 14+, which was reviewed statically. The pinned LLM helper is Windows x64/Vulkan specific. Initial setup requires network access and disk space for dependencies and model caches. [uv installation](https://docs.astral.sh/uv/getting-started/installation/)
 
 ```powershell
 uv python install 3.12.12
