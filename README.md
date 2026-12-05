@@ -4,6 +4,8 @@
 
 Search enterprise policies, ask questions with verifiable source quotations, and run read-only operations reports from one local Streamlit app. The demo runs on synthetic documents and a fictional operations database.
 
+**Demo Link** - "https://youtu.be/WqmvwJuorQo"
+
 ## At a glance
 
 - **Answers with sources.** A local Qwen model selects quotations. The API verifies the text and citation, and supports abstention when evidence is insufficient.
